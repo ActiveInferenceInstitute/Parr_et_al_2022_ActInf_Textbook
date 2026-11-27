@@ -1,0 +1,24 @@
+paper:
+  title: "Reproducible Study Materials for the Active Inference Textbook"
+  subtitle: "Text extraction, binary-state inference and verification in the reading-group repository"
+
+authors:
+  - name: "Active Inference Institute Textbook Group"
+
+publication:
+  repository_url: "https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook"
+  release_status: "unreleased"
+
+metadata:
+  language: "en"
+  license: "CC-BY-4.0"
+
+manuscript_dir: "docs/manuscript"
+
+render:
+  formats:
+    pdf: true
+    html: false
+    slides: false
+    docx: false
+    epub: false

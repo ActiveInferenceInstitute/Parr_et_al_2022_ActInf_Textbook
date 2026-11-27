@@ -2,7 +2,7 @@
 """Documentation gate: relative links resolve and the docs index covers docs/.
 
 The repository has no documentation site and no Markdown link gate upstream
-(see docs/validation.md), so this script is the `docs` arm of ./run.sh:
+(see docs/development/validation.md), so this script is the `docs` arm of ./run.sh:
 
 1. every relative link and reference definition in tracked Markdown resolves
    against the file it appears in (anchors and absolute URLs are ignored);

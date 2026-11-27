@@ -1,7 +1,7 @@
 # Validation
 
-[`../run.sh`](../run.sh) is the gate registry. `./run.sh --list` prints each exact
-command; [CI](../.github/workflows/ci.yml) calls its configured arms unchanged.
+[`../run.sh`](../../run.sh) is the gate registry. `./run.sh --list` prints each exact
+command; [CI](../../.github/workflows/ci.yml) calls its configured arms unchanged.
 On GitVault, project execution requires `execute --classification test`.
 
 ```bash
@@ -29,7 +29,7 @@ notebook-in-CI requirement.
 
 ## Actual education consumer
 
-[`check_education.py`](../scripts/check_education.py) accepts `--courses-root` or
+[`check_education.py`](../../scripts/check_education.py) accepts `--courses-root` or
 `COURSES_ROOT`, and an optional `--member-checkout`. It loads the selected source
 package and authentic registry member, requires the explicit `repo_root` API, and
 calls `check_member(None, spec, canonical_schema=..., repo_root=member_checkout)`.
@@ -47,7 +47,7 @@ The cleaner removes recognized MIT Press footers and explicit positive-decimal
 `Page N` / `Page N of M` lines. Bare numbers, `x`, `i`, `iv`, mixed notation and
 ordinary page mentions remain content. Report-only mode preserves input bytes;
 `--apply` is an explicit reviewed regeneration step. Character-count equality
-alone cannot establish mathematical fidelity. See [plaintext](plaintext-content.md).
+alone cannot establish mathematical fidelity. See [plaintext](../guides/plaintext-content.md).
 
 The Markdown checker handles titled/angle destinations, balanced parentheses,
 escapes, references/continuations, percent/entity decoding, fences and inline code.
@@ -56,7 +56,7 @@ or fragment validator.
 
 ## Shared model and visual limit
 
-[`vfe_model.jl`](../Chapters/vfe_model.jl) is used by both the notebook and tests.
+[`vfe_model.jl`](../../Chapters/vfe_model.jl) is used by both the notebook and tests.
 Impossible observations return no posterior and infinite free energy, without
 epsilon smoothing or a posterior plot. The bounded Julia suite passed on 1.13.3;
 this does not qualify the notebook's embedded Julia 1.7.3 environment. Pluto is
@@ -64,7 +64,7 @@ absent from the prepared runtime, so interactive visual acceptance remains open.
 
 ## GNN and CI limits
 
-The unchanged pin and exact conformance scope are in [the GNN pointer](../.github/GNN.md).
+The unchanged pin and exact conformance scope are in [the GNN pointer](../../.github/GNN.md).
 Only tracked `*.gnn.md` files enter repository-sketch admission; missing/replaced
 tracked files fail, duplicate basenames stage independently, and only literal
 `True` is a successful type verdict. Numeric Python constraints retain patch
@@ -76,7 +76,7 @@ with neither offline variable set it keeps its original online behavior. Authori
 setup acquires the unchanged pin as an installable native Git checkout and the
 complete registry-hashed build/runtime wheel closure into new task-owned paths.
 Setup is not a test or installation verdict. The exact bundle schema and setup
-boundary are in [the GNN pointer](../.github/GNN.md#explicit-prepared-offline-resources).
+boundary are in [the GNN pointer](../../.github/GNN.md#explicit-prepared-offline-resources).
 
 After final source freeze and independent review, native offline test admission
 may run the same `./run.sh gnn` with `GNN_OFFLINE_BUNDLE`,
@@ -112,6 +112,6 @@ source code, prepared resources and focused controls alone cannot waive them.
 Hosted billing, pin migration, glossary authoring and documentation-site policy
 remain owner-held.
 
-Generated [`_generated/GATES.md`](_generated/GATES.md) is historical until
+Generated [`_generated/GATES.md`](../_generated/GATES.md) is historical until
 `./run.sh report` measures the required final source/runtime. Never edit its
 numbers by hand. No corpus, generated timing, full-gate or release renewal is claimed.

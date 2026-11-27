@@ -16,11 +16,13 @@ reading group.
 
 ## Documentation
 
+[Manuscript source and rendering](docs/manuscript/README.md).
+
 - [`docs/README.md`](docs/README.md) — documentation hub and reading order.
   - [`docs/documentation-index.md`](docs/documentation-index.md) — flat index of every long-lived document.
-  - [`docs/plaintext-content.md`](docs/plaintext-content.md) — the generated plaintext tree and its integrity invariant.
-  - [`docs/chapters.md`](docs/chapters.md) — the computational notes and how to run them.
-  - [`docs/validation.md`](docs/validation.md) — the `./run.sh` arms and the CI jobs that call them.
+  - [`docs/guides/plaintext-content.md`](docs/guides/plaintext-content.md) — the generated plaintext tree and its integrity invariant.
+  - [`docs/guides/chapters.md`](docs/guides/chapters.md) — the computational notes and how to run them.
+  - [`docs/development/validation.md`](docs/development/validation.md) — the `./run.sh` arms and the CI jobs that call them.
   - [`docs/_generated/GATES.md`](docs/_generated/GATES.md) — generated per-arm wall time and gate facts.
 - [`AGENTS.md`](AGENTS.md) — guidance for automated agents.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — contribution scope and verification commands.
@@ -98,7 +100,7 @@ model. `gnn` retains its separately provisioned pinned baseline (see `.github/GN
 The original 2026-11-13 bounded qualification did not run a full gate, install GNN,
 regenerate the corpus or certify Pluto; the prepared Julia runtime has no Pluto.
 Arm details are in
-[`docs/validation.md`](docs/validation.md); measured wall times are in
+[`docs/development/validation.md`](docs/development/validation.md); measured wall times are in
 [`docs/_generated/GATES.md`](docs/_generated/GATES.md). The Pluto notebook
 itself is interactive and is not executed in CI.
 
