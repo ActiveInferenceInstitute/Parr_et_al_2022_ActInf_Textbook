@@ -4,7 +4,7 @@
 [`workflows/ci.yml`](workflows/ci.yml). It runs one command, `./run.sh gnn`,
 which is [`../scripts/check_gnn_conformance.py`](../scripts/check_gnn_conformance.py).
 
-The arm reads [`gnn-pin.json`](gnn-pin.json), which pins
+The arm reads [`.github/gnn-pin.json`](gnn-pin.json), which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.1.0`
 (`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`) under schema
 `gnn-importer-pin/v1`. The pin file supplies the online and offline checker;
