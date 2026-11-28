@@ -29,7 +29,7 @@ COURSES_ROOT=/absolute/path/to/qualified/courses ./run.sh full
 
 The education arm needs the actual qualified courses source and is excluded from
 hermetic `fast`. CI does not yet deliver that producer; local bounded evidence
-is not a green hosted workflow or full-gate result. See [validation](docs/validation.md).
+is not a green hosted workflow or full-gate result. See [validation](docs/development/validation.md).
 
 The cleaner's default mode reports its integrity checks without writing files.
 Use `python3 scripts/clean_plaintext.py --apply` only when regenerating the

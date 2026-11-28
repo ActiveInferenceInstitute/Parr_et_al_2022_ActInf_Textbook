@@ -2,7 +2,7 @@
 """Repository lint: every tracked Python file compiles and every tracked JSON/notebook file parses.
 
 This is the `lint` arm of ./run.sh. The repository has no style linter and no
-type checker (see docs/validation.md), so the static arm is exactly what it
+type checker (see docs/development/validation.md), so the static arm is exactly what it
 says: syntax and machine-readable-metadata validity over tracked files. It
 reads only files `git ls-files` reports and writes nothing.
 

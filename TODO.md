@@ -41,7 +41,7 @@ cross-cutting refactor.
   arms; record per-arm wall time in a generated document. Paths: `run.sh`,
   `scripts/lint_sources.py`, `scripts/check_docs.py`,
   `scripts/check_gnn_conformance.py`, `scripts/gate_report.py`,
-  `.github/workflows/ci.yml`, `docs/validation.md`, `docs/_generated/GATES.md`.
+  `.github/workflows/ci.yml`, `docs/development/validation.md`, `docs/_generated/GATES.md`.
   **Completed in `edcab43` (#8)**; the measurements were regenerated on the
   committed tree in `1b0b86a` (#9).
 - [x] **M10 — Flat documentation index.** Add `docs/documentation-index.md`,
@@ -80,7 +80,7 @@ cross-cutting refactor.
   green. Add the `tests` arm
   (`python3 -m unittest scripts.test_check_gnn_conformance`), include it in
   `fast` and `full`, and run it in the `python arms` CI job. Paths: `run.sh`,
-  `.github/workflows/ci.yml`, `docs/validation.md`, `README.md`, `AGENTS.md`,
+  `.github/workflows/ci.yml`, `docs/development/validation.md`, `README.md`, `AGENTS.md`,
   `CONTRIBUTING.md`, `docs/README.md`, `.github/GNN.md`,
   `docs/_generated/GATES.md`. **Completed in #14.**
 

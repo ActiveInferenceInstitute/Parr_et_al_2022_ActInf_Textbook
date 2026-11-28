@@ -10,14 +10,14 @@ The repository is study material for the open-access textbook. Start with [READM
 python3 scripts/clean_plaintext.py --apply
 ```
 
-The default invocation is report-only and checks the non-whitespace integrity invariant. Do not add a README or AGENTS file under `TextbookContent/`; that tree is the build output and the cleaner globs `PlainText/*.txt`. The tree is documented instead in [`docs/plaintext-content.md`](docs/plaintext-content.md).
+The default invocation is report-only and checks the non-whitespace integrity invariant. Do not add a README or AGENTS file under `TextbookContent/`; that tree is the build output and the cleaner globs `PlainText/*.txt`. The tree is documented instead in [`docs/guides/plaintext-content.md`](docs/guides/plaintext-content.md).
 
 ## Where the documentation lives
 
 - [`docs/README.md`](docs/README.md) is the documentation index; topic files are
-  [`docs/plaintext-content.md`](docs/plaintext-content.md),
-  [`docs/chapters.md`](docs/chapters.md), and
-  [`docs/validation.md`](docs/validation.md).
+  [`docs/guides/plaintext-content.md`](docs/guides/plaintext-content.md),
+  [`docs/guides/chapters.md`](docs/guides/chapters.md), and
+  [`docs/development/validation.md`](docs/development/validation.md).
 - [`Chapters/README.md`](Chapters/README.md) is the folder guide for the
   computational notes.
 - The root [`README.md`](README.md) holds the inventory, run commands, and
@@ -48,7 +48,7 @@ hermetic `fast`. Select an already qualified courses checkout; never substitute
 an installed validator or infer a sibling layout. CI does not yet supply that
 qualified producer. GitVault commands require governed test admission.
 
-`docs/validation.md` is the arm reference, and CI calls these same arms. Never
+`docs/development/validation.md` is the arm reference, and CI calls these same arms. Never
 hand-edit a number that `./run.sh report` writes into
 `docs/_generated/GATES.md`.
 
