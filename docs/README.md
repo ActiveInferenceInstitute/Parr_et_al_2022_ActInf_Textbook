@@ -14,10 +14,10 @@ every long-lived document, kept current by the `docs` gate.
 | Document | Use it for |
 | --- | --- |
 | [Documentation index](documentation-index.md) | Every long-lived document, in one list. |
-| [Validation](validation.md) | The `./run.sh` arms, what each proves, and the CI jobs that call them. |
+| [Validation](development/validation.md) | The `./run.sh` arms, what each proves, and the CI jobs that call them. |
 | [Gate measurements](_generated/GATES.md) | Generated: per-arm wall time and gate facts (`./run.sh report`). |
-| [Plaintext content](plaintext-content.md) | How `TextbookContent/PlainText/` is laid out, how it is generated, and its integrity invariant. |
-| [Chapters](chapters.md) | Computational notes, shared `vfe_model.jl`, regression boundaries and interactive acceptance. |
+| [Plaintext content](guides/plaintext-content.md) | How `TextbookContent/PlainText/` is laid out, how it is generated, and its integrity invariant. |
+| [Chapters](guides/chapters.md) | Computational notes, shared `vfe_model.jl`, regression boundaries and interactive acceptance. |
 
 ## Running the gates
 
@@ -45,3 +45,9 @@ Working materials, not a published product:
 - [Agent guidance](../AGENTS.md) — ground rules for automated contributors.
 - [Contributing](../CONTRIBUTING.md) — scope, licensing, and verification.
 - [Citation metadata](../CITATION.cff) — machine-readable citation record.
+
+## Documentation by topic
+
+- [Guides](guides/README.md)
+- [Development](development/README.md)
+- [Manuscript source and render](manuscript/README.md)

@@ -15,12 +15,12 @@ not authored** — do not hand-edit them.
 | `Appendix_C-ActInf22.txt` | Appendix C |
 | `Notes-ActInf22.txt` | The book's endnotes |
 
-The table above is the complete list; [`_generated/GATES.md`](_generated/GATES.md)
+The table above is the complete list; [`_generated/GATES.md`](../_generated/GATES.md)
 records the current count and per-arm wall time.
 
 ## How they are generated
 
-[`../scripts/clean_plaintext.py`](../scripts/clean_plaintext.py) is the
+[`../scripts/clean_plaintext.py`](../../scripts/clean_plaintext.py) is the
 deterministic cleaner. It removes recognized MIT Press download footers and
 explicit positive-decimal `Page N` / `Page N of M` lines, and wraps long prose.
 Bare integers, Roman numerals (`x`, `i`, `iv`), mixed notation and ordinary page
@@ -34,7 +34,7 @@ python3 scripts/clean_plaintext.py --apply   # rewrite the files in place
 ```
 
 To regenerate from scratch, re-extract the text from
-[`../ActInf_Textbook_2022.pdf`](../ActInf_Textbook_2022.pdf) and run the cleaner
+[`../ActInf_Textbook_2022.pdf`](../../ActInf_Textbook_2022.pdf) and run the cleaner
 with `--apply`.
 
 ## Integrity invariant
@@ -43,7 +43,7 @@ The cleaner preserves the total non-whitespace character count exactly, except
 for characters belonging to the footer/page-number lines it removes. Its report
 prints, for every file, the observed and expected counts and asserts they match;
 `./run.sh plaintext` (and the CI job of the same arm) runs the report-only
-invocation as a gate (see [validation.md](validation.md)).
+invocation as a gate (see [validation.md](../development/validation.md)).
 
 The count is a mechanical invariant, not a proof of mathematical fidelity:
 approved removals must still be conservative. Regression fixtures exercise
@@ -54,6 +54,6 @@ the cleaner's bounded qualification.
 ## Why there is no `README.md` inside `TextbookContent/`
 
 `TextbookContent/` is build output. The repository convention (see
-[`../AGENTS.md`](../AGENTS.md)) is that folder guidance lives in this document
+[`../AGENTS.md`](../../AGENTS.md)) is that folder guidance lives in this document
 rather than inside the generated tree, and the cleaner globs
 `PlainText/*.txt`, so no documentation file belongs there.

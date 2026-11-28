@@ -2,7 +2,7 @@
 
 Authored study material for the textbook, in contrast to the generated plaintext
 in [`../TextbookContent/`](../TextbookContent/). Overview and run instructions
-are in [`../docs/chapters.md`](../docs/chapters.md).
+are in [`../docs/guides/chapters.md`](../docs/guides/chapters.md).
 
 | File | What it is |
 | --- | --- |
@@ -15,4 +15,4 @@ Keep both callers on the shared model. Impossible observations have no posterior
 and infinite free energy, not an epsilon-smoothed plot. The headless model passed
 bounded qualification, but Pluto is unavailable in the prepared runtime and the
 interactive surface remains unaccepted. The notebook is not executed in CI or
-converted to GNN; see [chapters](../docs/chapters.md) and [TODO](../TODO.md).
+converted to GNN; see [chapters](../docs/guides/chapters.md) and [TODO](../TODO.md).
