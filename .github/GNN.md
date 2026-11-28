@@ -5,8 +5,8 @@
 which is [`../scripts/check_gnn_conformance.py`](../scripts/check_gnn_conformance.py).
 
 The arm reads [`.github/gnn-pin.json`](gnn-pin.json), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.1.0`
-(`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`) under schema
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
+(`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`) under schema
 `gnn-importer-pin/v1`. The pin file supplies the online and offline checker;
 an offline bundle must match it exactly and cannot override it.
 
@@ -26,7 +26,7 @@ The printed receipt names what was checked: `scope` `repository sketches` with
 with `result` `pinned-exemplar-baseline-passed`. The result is a pipeline and pin conformance baseline, not a claim that this
 repository already contains a model. The default online arm needs network access
 and a CPython that satisfies the pinned package's `requires-python`
-(`>=3.11,<3.15`, read from the pinned revision).
+(`>=3.12,<3.15`, read from the pinned revision).
 
 The script's unit tests are the `tests` arm, `./run.sh tests`. They replace the
 parser with fixed-result modules, so they need neither network nor the pinned
@@ -78,7 +78,7 @@ Setup does not run or qualify the GNN arm.
       "identity": "proof/mapped-identity.json"
     }
   },
-  "package_manifest": "proof/v5.1.0-source-manifest.json",
+  "package_manifest": "proof/v5.2.0-source-manifest.json",
   "bootstrap": "proof/gnn_bootstrap.py",
   "runtime": {
     "implementation": "cpython",
