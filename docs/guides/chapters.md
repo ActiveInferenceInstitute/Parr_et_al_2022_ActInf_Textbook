@@ -27,6 +27,46 @@ The bounded Julia suite passed, but Pluto is absent from the prepared runtime.
 Actual notebook rendering and slider behavior remain unaccepted; headless
 mathematics is not visual evidence. Generated measurements remain historical.
 
+## Work the binary inference example
+
+The [Chapter 3 notes](../../Chapters/03_blanket.ipynb) begin with a graph where
+`A` and `C` are parents of `B`, and `D` is its only child. Predict the blanket
+of `B` before running the first notebook cell. Then use the two remaining
+cells to compare surprise at different evidence probabilities and find the
+minimum of the KL term for a posterior mass of `0.7`.
+
+For the binary simulator, start with a prior of `(0.3, 0.7)` and likelihoods
+of `(0.9, 0.1)` for the observed outcome. Compute the joint masses, their sum
+and the normalized posterior. Then try a prior and likelihood for which the
+observation is impossible. Run both cases through the same Julia module used
+by the Pluto notebook, from the repository root:
+
+```bash
+julia --startup-file=no -e '
+include("Chapters/vfe_model.jl")
+using .VFEModel
+supported = infer_observation([0.3, 0.7], [0.9 0.1; 0.1 0.9])
+@assert supported.posterior ≈ [27 / 34, 7 / 34]
+@assert vfe(supported.posterior[1], supported.joint_probability) ≈ -log(0.34)
+println(supported)
+impossible = infer_observation([0.0, 1.0], [1.0 0.0; 0.0 1.0])
+@assert impossible.posterior === nothing
+@assert vfe(0.5, impossible.joint_probability) == Inf
+println(impossible)
+'
+./run.sh vfe
+```
+
+The positive-evidence case has posterior mass about `0.794` on the first
+state. In the impossible case the evidence is zero, so there is no posterior
+to normalize. These commands exercise the shared model and its regression
+suite without starting Pluto.
+
+The [education bundle](../../specs/education/parr-2022.json) records this
+repository's authored learning units. The
+[education gate](../development/validation.md#actual-education-consumer)
+checks that bundle with the explicitly selected courses producer.
+
 ## Notes for contributors
 
 - Change the shared `vfe_model.jl` contract and its real boundary tests together;
