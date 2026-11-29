@@ -5,8 +5,8 @@
 which is [`../scripts/check_gnn_conformance.py`](../scripts/check_gnn_conformance.py).
 
 The arm reads [`.github/gnn-pin.json`](gnn-pin.json), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.1`
-(`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`) under schema
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.3.0`
+(`8db7dab691a9707854f7aa9622b3e2c269383332`) under schema
 `gnn-importer-pin/v1`. The pin file supplies the online and offline checker;
 an offline bundle must match it exactly and cannot override it.
 
@@ -78,7 +78,7 @@ Setup does not run or qualify the GNN arm.
       "identity": "proof/mapped-identity.json"
     }
   },
-  "package_manifest": "proof/v5.2.1-source-manifest.json",
+  "package_manifest": "proof/v5.3.0-source-manifest.json",
   "bootstrap": "proof/gnn_bootstrap.py",
   "runtime": {
     "implementation": "cpython",
@@ -125,19 +125,17 @@ externally authenticated manifest and the original pin. In particular its
 actual `pyproject.toml` and exemplar are required.
 
 `package_manifest` must retain SHA-256
-`43b33c0b2b40386afa3f306fec4cc13bc1fd7c3b570fbf11d5008bad5c8e6b51`:
+`d988e5828d013dcb29b38abacca62e3a15228d4fcb259fda92d82db4b0e34f37`:
 its pinned commit and complete `src/gnn` inventory must match the installable
 checkout. `bootstrap` must retain SHA-256
-`f638d4c01fe7de31e43d793e59bf382d0c3d1a82f365c59238334a2b40adfb37`.
+`e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`.
 The authenticated bootstrap's `qualified_source` guard wraps the original
 imports and verdicts on the freshly **installed** package and rechecks on exit.
 Its explicit-source receipt keeps `vcs_verified=false`; exact HTTPS acquisition
 and genuine local-VCS PEP 610 metadata are independently checked by the consumer.
 The bootstrap is never an alternative installer/verifier. The package-only
 export is not an install artifact.
-These resources are published at immutable producer delivery
-[`66d491f`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/66d491f86895443cf588011cc6f40c37b8bae8fd/interop).
-That resource-delivery commit is not the parser revision.
+The [source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/854c4d8831c69bcf7be03c62bc3454c9f7be3147/v5.3.0-source-manifest.json) and [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/854c4d8831c69bcf7be03c62bc3454c9f7be3147/gnn_bootstrap.py) are published in the immutable v5.3.0 asset bundle.
 
 
 Each canonical wheel name appears once, with one exact version. Its retained
