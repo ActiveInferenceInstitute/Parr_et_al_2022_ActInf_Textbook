@@ -5,8 +5,8 @@
 which is [`../scripts/check_gnn_conformance.py`](../scripts/check_gnn_conformance.py).
 
 The arm reads [`.github/gnn-pin.json`](gnn-pin.json), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
-(`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`) under schema
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.1`
+(`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`) under schema
 `gnn-importer-pin/v1`. The pin file supplies the online and offline checker;
 an offline bundle must match it exactly and cannot override it.
 
@@ -78,7 +78,7 @@ Setup does not run or qualify the GNN arm.
       "identity": "proof/mapped-identity.json"
     }
   },
-  "package_manifest": "proof/v5.2.0-source-manifest.json",
+  "package_manifest": "proof/v5.2.1-source-manifest.json",
   "bootstrap": "proof/gnn_bootstrap.py",
   "runtime": {
     "implementation": "cpython",
