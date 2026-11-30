@@ -77,9 +77,9 @@ To regenerate, re-extract from the PDF and run `python3 scripts/clean_plaintext.
 
 ## Running the computational notebooks
 
-- `Chapters/VFE.jl` is a [Pluto.jl](https://plutojl.org) notebook. Open it with
-  `julia -e 'using Pluto; Pluto.run()'` and load the file. Dependencies are pinned
-  in the notebook's embedded manifest (Julia 1.7.3).
+- `Chapters/VFE.jl` is a [Pluto.jl](https://plutojl.org) notebook. Follow the
+  [Pluto launcher setup](docs/guides/chapters.md#open-the-pluto-notebook) to open
+  the simulator.
 - Verify the shared `VFEModel` with `./run.sh vfe`. Supported observations have
   normalized posteriors; impossible observations have no posterior and infinite
   free energy. Headless mathematics does not certify the Pluto surface.

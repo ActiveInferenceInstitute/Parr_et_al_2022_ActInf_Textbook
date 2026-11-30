@@ -6,7 +6,7 @@ are in [`../docs/guides/chapters.md`](../docs/guides/chapters.md).
 
 | File | What it is |
 | --- | --- |
-| [`VFE.jl`](VFE.jl) | Pluto.jl notebook: Variational Free Energy Simulator (binary hidden state and observation). Open with `julia -e 'using Pluto; Pluto.run()'`. |
+| [`VFE.jl`](VFE.jl) | Pluto.jl notebook: Variational Free Energy Simulator (binary hidden state and observation). See [Pluto launcher setup](../docs/guides/chapters.md#open-the-pluto-notebook). |
 | [`vfe_model.jl`](vfe_model.jl) | Shared `VFEModel` used by the notebook and tests, including impossible-observation handling. |
 | [`test_vfe.jl`](test_vfe.jl) | Julia regression suite for the simulator's mathematics. Run with `julia Chapters/test_vfe.jl`. |
 | [`03_blanket.ipynb`](03_blanket.ipynb) | Jupyter notebook (Python 3, standard library only) with Chapter 3 study notes: Markov blankets, surprise minimisation, and variational free energy. |

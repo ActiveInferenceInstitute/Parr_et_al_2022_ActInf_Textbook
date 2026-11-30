@@ -8,10 +8,26 @@ interactively.
 
 | File | What it is | How to run |
 | --- | --- | --- |
-| [`VFE.jl`](../../Chapters/VFE.jl) | [Pluto.jl](https://plutojl.org) notebook: a Variational Free Energy Simulator over one binary hidden state and one binary observation, with sliders for the prior and likelihood. Dependencies are pinned in the notebook's embedded manifest (Julia 1.7.3). | `julia -e 'using Pluto; Pluto.run()'`, then load `Chapters/VFE.jl`. |
+| [`VFE.jl`](../../Chapters/VFE.jl) | [Pluto.jl](https://plutojl.org) notebook: a Variational Free Energy Simulator over one binary hidden state and one binary observation, with sliders for the prior and likelihood. Dependencies are pinned in the notebook's embedded manifest (Julia 1.7.3). | [Set up the Pluto launcher](#open-the-pluto-notebook), then load `Chapters/VFE.jl`. |
 | [`vfe_model.jl`](../../Chapters/vfe_model.jl) | Shared `VFEModel`: `infer_observation`, `xlogy` and `vfe`, used by notebook and regression suite. | Loaded by both callers; no independent formula copy. |
 | [`test_vfe.jl`](../../Chapters/test_vfe.jl) | Dependency-free Julia regression suite for the simulator's mathematics: the exact posterior is normalized, the variational free energy is minimised at the exact posterior, inference lowers free energy below the prior, and F is finite on the interior. | `julia Chapters/test_vfe.jl` |
 | [`03_blanket.ipynb`](../../Chapters/03_blanket.ipynb) | Standard Jupyter notebook (Python 3 kernel, standard library only) with study notes for Chapter 3, *The High Road to Active Inference*: Markov blankets in a Bayesian network, surprise minimisation, and the variational free energy. | `jupyter notebook Chapters/03_blanket.ipynb` |
+
+## Open the Pluto notebook
+
+Install [Pluto.jl](https://plutojl.org) in the Julia project used to launch the
+browser interface. The notebook's embedded environment is loaded after opening
+`Chapters/VFE.jl` and supplies its lesson dependencies. From the repository
+root, create a temporary launcher project if you do not already have one. The
+first install requires network access.
+
+```bash
+pluto_project="$(mktemp -d)"
+julia --startup-file=no --project="$pluto_project" -e 'using Pkg; Pkg.add("Pluto")'
+julia --startup-file=no --project="$pluto_project" -e 'using Pluto; Pluto.run()'
+```
+
+Open `Chapters/VFE.jl` in the Pluto browser interface.
 
 ## The model the simulator demonstrates
 
