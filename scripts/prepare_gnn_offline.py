@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT))
 from scripts import check_gnn_conformance as consumer
 from scripts import gnn_offline
 
-PACKAGE_MANIFEST_SHA256 = "d988e5828d013dcb29b38abacca62e3a15228d4fcb259fda92d82db4b0e34f37"
+PACKAGE_MANIFEST_SHA256 = "aa843ab98c383d08788c7372bc5fc50131c32d2ba58964154ace656489eee193"
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
 
 
@@ -272,7 +272,7 @@ def prepare(args: argparse.Namespace) -> dict:
         for original, retained, expected in (
             (args.admission, proof / "native-acquisition.json", None),
             (args.identity, proof / "mapped-identity.json", None),
-            (args.package_manifest, proof / "v5.3.0-source-manifest.json", PACKAGE_MANIFEST_SHA256),
+            (args.package_manifest, proof / "v5.4.0-source-manifest.json", PACKAGE_MANIFEST_SHA256),
             (args.bootstrap, proof / "gnn_bootstrap.py", BOOTSTRAP_SHA256),
         ):
             if not retained.is_file() or retained.is_symlink() or digest(original) != digest(retained):
@@ -289,7 +289,7 @@ def prepare(args: argparse.Namespace) -> dict:
             raise ValueError("refusing to overwrite a retained wheelhouse; use explicit --seal-prepared only after diagnosis")
         preserve_proof(args.admission, proof / "native-acquisition.json")
         preserve_proof(args.identity, proof / "mapped-identity.json")
-        preserve_proof(args.package_manifest, proof / "v5.3.0-source-manifest.json", PACKAGE_MANIFEST_SHA256)
+        preserve_proof(args.package_manifest, proof / "v5.4.0-source-manifest.json", PACKAGE_MANIFEST_SHA256)
         preserve_proof(args.bootstrap, proof / "gnn_bootstrap.py", BOOTSTRAP_SHA256)
         wheelhouse.mkdir()
     pip_wheel = pip_bootstrap(root, proof, pip_version, retained=args.seal_prepared)
@@ -342,7 +342,7 @@ def prepare(args: argparse.Namespace) -> dict:
                    "acquisition": {"method": "git-clone", "origin": origin, "commit": pin["revision"],
                                    "tree": tree, "admission": "proof/native-acquisition.json",
                                    "identity": "proof/mapped-identity.json"}},
-        "package_manifest": "proof/v5.3.0-source-manifest.json", "bootstrap": "proof/gnn_bootstrap.py",
+        "package_manifest": "proof/v5.4.0-source-manifest.json", "bootstrap": "proof/gnn_bootstrap.py",
         "runtime": fingerprint, "installer": installer,
         "wheels": wheels, "files": inventory(root),
     }
