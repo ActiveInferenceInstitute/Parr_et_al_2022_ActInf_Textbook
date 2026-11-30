@@ -16,7 +16,9 @@ reading group.
 
 ## Documentation
 
-[Manuscript source and rendering](docs/manuscript/README.md).
+- [Open-access textbook PDF](ActInf_Textbook_2022.pdf)
+- [Plaintext chapters and appendices](TextbookContent/PlainText/)
+- [Manuscript source and rendering](docs/manuscript/README.md)
 
 - [`docs/README.md`](docs/README.md) — documentation hub and reading order.
   - [`docs/documentation-index.md`](docs/documentation-index.md) — flat index of every long-lived document.
@@ -212,9 +214,11 @@ repository, or in the book behind it, needs a written specification.
   — the format specification. That link follows the repository's `main` branch
   rather than a pinned revision; the separate CI conformance job pins its own
   GNN revision in [`.github/gnn-pin.json`](.github/gnn-pin.json).
-- [GNN Syntax Track](https://github.com/ActiveInferenceInstitute/courses/tree/main/course_development/gnn/01_gnn_syntax)
-  — its `models/static_perception.md` is the closest worked example to
-  `Chapters/VFE.jl`: one hidden state, one observation, the same likelihood.
+- The textbook simulator and the GNN lab both update beliefs about one binary
+  hidden state given one binary observation. `Chapters/VFE.jl` uses one shared
+  likelihood parameter for both states. The GNN example uses likelihood columns
+  `(0.9, 0.1)` and `(0.2, 0.8)`.
+  [Worked perception update](https://github.com/ActiveInferenceInstitute/courses/blob/main/course_development/gnn/01_gnn_syntax/lab.md#part-3-compute-the-perception-update)
 - [Map the model](https://github.com/ActiveInferenceInstitute/ActiveInferenceCategoryTheory/tree/main/gnn)
   — the category-theory lesson that reads such a model as a morphism;
   `learner_perception_model.md` is its perception example.
