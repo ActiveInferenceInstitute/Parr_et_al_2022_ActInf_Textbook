@@ -25,7 +25,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 SCHEMA = "gnn-offline-bundle/v1"
-PACKAGE_MANIFEST_SHA256 = "aa843ab98c383d08788c7372bc5fc50131c32d2ba58964154ace656489eee193"
+PACKAGE_MANIFEST_SHA256 = "2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03"
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
 DISTRIBUTION = "generalized-notation-notation"
 EXEMPLAR = "input/gnn_files/basics/static_perception.md"
