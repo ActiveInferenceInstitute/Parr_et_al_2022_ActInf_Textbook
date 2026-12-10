@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository lint: every tracked Python file compiles and every tracked JSON/notebook file parses.
+"""Check tracked source syntax, metadata, and the textbook distribution boundary.
 
 This is the `lint` arm of ./run.sh. The repository has no style linter and no
 type checker (see docs/development/validation.md), so the static arm is exactly what it
@@ -43,7 +43,11 @@ def main() -> int:
     files = tracked_files()
     python_files = [path for path in files if path.suffix in PYTHON_SUFFIXES]
     json_files = [path for path in files if path.suffix in JSON_SUFFIXES]
-    failures: list[str] = []
+    failures = [
+        f"{path.relative_to(ROOT)}: use the publisher DOI instead of tracking book files"
+        for path in files
+        if path == ROOT / "ActInf_Textbook_2022.pdf" or path.is_relative_to(ROOT / "TextbookContent")
+    ]
 
     with tempfile.TemporaryDirectory(prefix="lint-pycache-") as cache:
         for index, path in enumerate(python_files):

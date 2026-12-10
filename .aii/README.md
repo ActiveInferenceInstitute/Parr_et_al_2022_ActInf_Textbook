@@ -24,7 +24,7 @@ Institute repositories without touching this project's own content. The schema i
 | Category | `education` |
 | Status | `active` |
 | Maturity | `released` |
-| License | `NOASSERTION` |
+| License | `CC-BY-4.0` |
 | Default branch | `main` |
 | Homepage | — |
 | Tags | `parr`, `2022`, `actinf`, `textbook`, `julia` |

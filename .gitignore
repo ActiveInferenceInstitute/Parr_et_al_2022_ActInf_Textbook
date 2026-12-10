@@ -5,3 +5,7 @@
 __pycache__/
 *.py[cod]
 .gnn-env/
+
+# Local publisher material
+/ActInf_Textbook_2022.pdf
+/TextbookContent/

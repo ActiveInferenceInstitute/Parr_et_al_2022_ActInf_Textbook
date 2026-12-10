@@ -1,8 +1,8 @@
 # Verification and reproducibility
 
 `./run.sh --list` prints the actual gate registry. `./run.sh fast` exercises
-Python and JSON linting, hermetic regressions, report-only corpus checks and local
-Markdown links. The VFE arm uses Julia directly and does not require Pluto.
+Python and JSON linting, hermetic regressions, and local Markdown links. The
+VFE arm uses Julia directly for headless model checks.
 To inspect the interactive notebook, open `Chapters/VFE.jl` in Pluto using
 its embedded dependency manifest. That is a distinct interactive check.
 

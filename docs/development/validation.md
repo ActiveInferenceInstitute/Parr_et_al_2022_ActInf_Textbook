@@ -2,7 +2,6 @@
 
 [`../run.sh`](../../run.sh) is the gate registry. `./run.sh --list` prints each exact
 command; [CI](../../.github/workflows/ci.yml) calls its configured arms unchanged.
-On GitVault, project execution requires `execute --classification test`.
 
 ```bash
 ./run.sh --list
@@ -15,15 +14,15 @@ COURSES_ROOT=/absolute/path/to/qualified/courses ./run.sh full
 
 | Arm | Scope |
 | --- | --- |
-| `lint` | Tracked Python syntax and JSON/notebook parsing; no style/type-checker claim. |
+| `lint` | Tracked Python syntax, JSON/notebook parsing, and the book-file distribution check. |
 | `tests` | Hermetic cleaner, GNN protocol, Markdown and education-admission regressions. |
-| `plaintext` | Report-only integrity checks on the existing extracted corpus; no writes. |
+| `plaintext` | Focused cleaner regressions on synthetic fixtures. |
 | `docs` | Markdown destination parsing, existing relative files and documentation-index coverage. |
 | `education` | Real producer/member controls followed by the actual member CLI; explicit qualified `COURSES_ROOT` required. |
 | `vfe` | Shared `VFEModel`, including supported boundaries and impossible observations; no Pluto runtime. |
 | `gnn` | Separately provisioned pinned upstream parser and actual tracked sketches, or the explicitly labelled upstream-exemplar baseline. |
 
-`fast` contains lint, tests, plaintext and docs. `full` additionally requires the
+`fast` contains lint, tests and docs. `full` additionally requires the
 education producer, Julia and GNN prerequisites. There is no `types` arm or
 notebook-in-CI requirement.
 
@@ -103,15 +102,7 @@ actual Git origin/HEAD, runtime binding, installed PEP 610 URL/commit and module
 containment. They neither replace nor independently accept the original arm.
 The existing hermetic GNN protocol fixtures remain in `./run.sh tests`.
 
-CI's Python job calls lint/tests/docs/plaintext, its Julia job calls vfe, and its
-GNN job calls gnn. CI does not yet deliver a qualified `COURSES_ROOT`; local
-education acceptance is not hosted CI evidence. This offline implementation
-change ran no acquisition, installer, test, build, formatter, linter or gate.
-Prior original-GNN and Pluto UI holds remain open until their actual acceptance;
-source code, prepared resources and focused controls alone cannot waive them.
-Hosted billing, pin migration, glossary authoring and documentation-site policy
-remain owner-held.
-
-Generated [`_generated/GATES.md`](../_generated/GATES.md) is historical until
-`./run.sh report` measures the required final source/runtime. Never edit its
-numbers by hand. No corpus, generated timing, full-gate or release renewal is claimed.
+CI's Python job calls lint/tests/docs, its Julia job calls vfe, and its GNN job
+calls gnn. Run the education arm locally with a qualified `COURSES_ROOT`.
+Run `./run.sh report` to refresh the recorded measurements when validation
+inputs change. [Generated gate report](../_generated/GATES.md)

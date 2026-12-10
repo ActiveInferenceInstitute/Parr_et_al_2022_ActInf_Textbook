@@ -12,7 +12,7 @@
 | Steward | Active Inference Institute |
 | Default branch | `main` |
 | Current release | — |
-| License | `NOASSERTION` |
+| License | `CC-BY-4.0` |
 | Citation | Active Inference Institute — Parr_et_al_2022_ActInf_Textbook. |
 
 ## Federation
@@ -41,12 +41,11 @@
 | --- | --- | --- |
 | `README.md` | `doc` | Repository overview. |
 | `LICENSE` | `doc` | CC BY 4.0 license for original Institute contributions. |
-| `ActInf_Textbook_2022.pdf` | `doc` | Open-access textbook PDF (Parr, Pezzulo & Friston 2022, MIT Press). |
-| `TextbookContent/PlainText/` | `data` | Plaintext extractions of chapters 1-10, appendices A-C, and notes. |
+| `docs/guides/reading-plan.md` | `doc` | Reading-group objectives and publisher link for the ten chapters. |
 | `Chapters/VFE.jl` | `code` | Pluto.jl notebook - Variational Free Energy Simulator. |
 | `Chapters/test_vfe.jl` | `test` | Julia regression tests for the VFE simulator. |
 | `Chapters/03_blanket.ipynb` | `notebook` | Chapter 3 (Markov blankets) Jupyter notes. |
-| `scripts/clean_plaintext.py` | `tool` | Deterministic PlainText cleaning pipeline (footers/page numbers). |
+| `scripts/clean_plaintext.py` | `tool` | Optional cleaner for locally supplied extracts. |
 | `run.sh` | `tool` | Single gate entry point; the CI workflow calls its arms. |
 | `scripts/lint_sources.py` | `tool` | Lint arm - tracked Python compiles, tracked JSON/notebooks parse. |
 | `scripts/check_docs.py` | `tool` | Docs arm - relative links resolve and docs/ pages are indexed. |
