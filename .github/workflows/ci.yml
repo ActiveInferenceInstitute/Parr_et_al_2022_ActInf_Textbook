@@ -1,12 +1,11 @@
 name: ci
 
 # Hosted jobs invoke the same ./run.sh arms used locally, without copied commands.
-# Arms and what each proves: docs/validation.md.
+# Arms and what each proves: docs/development/validation.md.
 #
 #   lint       tracked Python compiles, tracked JSON/notebooks parse
 #   tests      hermetic cleaner, GNN, Markdown and education-admission regressions
 #   docs       relative links resolve, docs/ pages reachable from the index
-#   plaintext  the plaintext integrity invariant (report only, writes nothing)
 #   vfe        Chapters/test_vfe.jl, the VFE simulator's mathematics
 #   gnn        pinned GNN checks of tracked sketches, or the pinned exemplar baseline
 #
@@ -15,7 +14,6 @@ name: ci
 # Education MemberContractTests and the education arm require an explicitly
 # qualified courses checkout exposing check_member(..., repo_root=...). This
 # workflow does not provision that producer and makes no education-pass claim.
-# Regenerating the plaintext from the PDF stays a reviewed, manual step.
 
 on:
   push:
@@ -46,8 +44,6 @@ jobs:
         run: ./run.sh tests
       - name: Check documentation links and index coverage
         run: ./run.sh docs
-      - name: Check the plaintext integrity invariant
-        run: ./run.sh plaintext
 
   vfe:
     timeout-minutes: 15

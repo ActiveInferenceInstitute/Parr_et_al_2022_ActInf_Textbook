@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic cleaner for TextbookContent/PlainText/*.txt.
+"""Deterministic cleaner for UTF-8 extracts in an explicit local directory.
 
 Recognized removable material is limited to MIT Press download footers and
 explicit decimal pagination labels: ``Page N`` or ``Page N of M`` (case-insensitive,
@@ -14,19 +14,15 @@ It is a mechanical invariant, not proof of scientific fidelity or evidence that
 any existing corpus was damaged. Regeneration remains a separately reviewed step.
 
 Usage:
-  python3 scripts/clean_plaintext.py            # report only (no writes)
-  python3 scripts/clean_plaintext.py --apply    # write cleaned files in place
+  python3 scripts/clean_plaintext.py /path/to/extracts         # report only
+  python3 scripts/clean_plaintext.py /path/to/extracts --apply # write in place
 """
 
 import argparse
-import glob
 import os
 import re
 import sys
-
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TXT_DIR = os.path.join(ROOT, "TextbookContent", "PlainText")
-GLOB = os.path.join(TXT_DIR, "*.txt")
+from pathlib import Path
 
 FOOTER_RE = re.compile(r"^Downloaded from http://direct\.mit\.edu/.+ by guest on .+$")
 PAGENUM_RE = re.compile(r"^Page [1-9][0-9]*(?: of [1-9][0-9]*)?$", re.IGNORECASE)
@@ -125,13 +121,14 @@ def process(path, apply):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("directory", type=Path, help="local directory containing .txt extracts")
     ap.add_argument("--apply", action="store_true",
                     help="write cleaned files in place (default: report only)")
     args = ap.parse_args()
 
-    paths = sorted(glob.glob(GLOB))
+    paths = sorted(path for path in args.directory.glob("*.txt") if path.is_file())
     if not paths:
-        print(f"no .txt files found in {TXT_DIR}")
+        print(f"no .txt files found in {args.directory}", file=sys.stderr)
         sys.exit(1)
 
     all_ok = True

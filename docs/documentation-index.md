@@ -16,7 +16,8 @@ Flat index of the long-lived documentation in this repository. The hub is
 
 ## Subject guides
 
-- [`plaintext-content.md`](guides/plaintext-content.md) — the generated `TextbookContent/PlainText/` tree, how it is produced, and its integrity invariant.
+- [`reading-plan.md`](guides/reading-plan.md) — chapter objectives and suggested reading order.
+- [`plaintext-content.md`](guides/plaintext-content.md) — optional checks on locally supplied extracts.
 - [`chapters.md`](guides/chapters.md) — the reading group's computational notes (`VFE.jl`, `test_vfe.jl`, `03_blanket.ipynb`).
 
 ## Repository-level documents

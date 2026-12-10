@@ -1,8 +1,7 @@
 {
   "schema": "education-contract/v1",
   "provenance": {
-    "repository": "Parr_et_al_2022_ActInf_Textbook",
-    "revision": "1b0b86a63bdfbe6f8f56e9cf542746d4e1565fea"
+    "repository": "Parr_et_al_2022_ActInf_Textbook"
   },
   "units": [
     {
@@ -11,11 +10,11 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "This chapter introduces the main question that Active Inference seeks to address: How do living organisms persist while engaging in adaptive exchanges with their environment?"
+          "statement": "Describe an adaptive system and identify which observations could support a claim about its persistence."
         }
       ],
       "prerequisites": [],
-      "source_path": "TextbookContent/PlainText/1-ActInf22.txt"
+      "source_path": "docs/guides/reading-plan.md"
     },
     {
       "unit_id": "parr-2022-chapter-02",
@@ -23,11 +22,11 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "It explains how Active Inference subsumes and extends these ideas by treating not just perception but also action, planning, and learning as problems of (Bayesian) inference and by deriving a principled (variational) approximation to such otherwise intractable problems."
+          "statement": "Explain how assigning probabilities to hidden causes can turn a perception problem into an inference problem."
         }
       ],
       "prerequisites": [],
-      "source_path": "TextbookContent/PlainText/2-ActInf22.txt"
+      "source_path": "docs/guides/reading-plan.md"
     },
     {
       "unit_id": "parr-2022-chapter-03",
@@ -35,11 +34,11 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "The chapter discloses the formal equivalence between the minimization of variational free energy and the maximization of model evidence (or self-evidencing) in approximate Bayesian inference, revealing a connection between free energy and Bayesian perspectives on adaptive systems."
+          "statement": "Use the gap between variational free energy and surprise to explain what an approximate posterior leaves unresolved."
         }
       ],
       "prerequisites": [],
-      "source_path": "TextbookContent/PlainText/3-ActInf22.txt"
+      "source_path": "docs/guides/reading-plan.md"
     },
     {
       "unit_id": "parr-2022-chapter-04",
@@ -47,11 +46,11 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "Specifically, it sets out the relationship between free energy and Bayesian inference, the form of the generative models typically used in Active Inference, and the dynamics obtained from minimizing free energy for these models."
+          "statement": "Write down a prior and a likelihood for a toy perception task, then calculate the posterior for one observation."
         }
       ],
       "prerequisites": [],
-      "source_path": "TextbookContent/PlainText/4-ActInf22.txt"
+      "source_path": "docs/guides/reading-plan.md"
     },
     {
       "unit_id": "parr-2022-chapter-05",
@@ -59,11 +58,11 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "This chapter focuses on the way we can map the sparse message passing associated with variational inference to the sparse connectivity structure of biological computation."
+          "statement": "Identify the variables that exchange messages in a small graphical model and explain what a message represents."
         }
       ],
       "prerequisites": [],
-      "source_path": "TextbookContent/PlainText/5-ActInf22.txt"
+      "source_path": "docs/guides/reading-plan.md"
     },
     {
       "unit_id": "parr-2022-chapter-06",
@@ -71,11 +70,11 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "This chapter provides a four-step recipe to construct an Active Inference model, discussing the most important design choices one has to make to realize a model and providing some guidelines for those choices."
+          "statement": "Choose the hidden states, observations, actions, and preferences for a simple decision task and justify each choice."
         }
       ],
       "prerequisites": [],
-      "source_path": "TextbookContent/PlainText/6-ActInf22.txt"
+      "source_path": "docs/guides/reading-plan.md"
     },
     {
       "unit_id": "parr-2022-chapter-07",
@@ -83,11 +82,11 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "Through a series of examples, building in complexity, we illustrate models of perceptual processing, decision-making, information seeking, learning, and hierarchical inference."
+          "statement": "Trace how an observation changes a state belief and a later policy choice in a discrete-time model."
         }
       ],
       "prerequisites": [],
-      "source_path": "TextbookContent/PlainText/7-ActInf22.txt"
+      "source_path": "docs/guides/reading-plan.md"
     },
     {
       "unit_id": "parr-2022-chapter-08",
@@ -95,11 +94,11 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "We highlight the kinds of model used in motor control and the dynamical systems that play a role in such models, and we touch on the concept of generalized synchrony."
+          "statement": "Explain how a change in an observation error can affect an inferred trajectory in a continuous-time model."
         }
       ],
       "prerequisites": [],
-      "source_path": "TextbookContent/PlainText/8-ActInf22.txt"
+      "source_path": "docs/guides/reading-plan.md"
     },
     {
       "unit_id": "parr-2022-chapter-09",
@@ -107,11 +106,11 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "In this chapter, we focus on the ways in which Active Inference can be applied in understanding empirical data."
+          "statement": "Explain which behavioral measurements could distinguish two candidate generative models of the same task."
         }
       ],
       "prerequisites": [],
-      "source_path": "TextbookContent/PlainText/9-ActInf22.txt"
+      "source_path": "docs/guides/reading-plan.md"
     },
     {
       "unit_id": "parr-2022-chapter-10",
@@ -119,11 +118,11 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "We will discuss the Active Inference perspective on each of these problems (and more) in the context of established theories, such as cybernetics, ideomotor theory of action, reinforcement learning, and optimal control."
+          "statement": "Compare how active inference and reinforcement learning would formulate the same decision task."
         }
       ],
       "prerequisites": [],
-      "source_path": "TextbookContent/PlainText/10-ActInf22.txt"
+      "source_path": "docs/guides/reading-plan.md"
     },
     {
       "unit_id": "parr-2022-notebook-blanket",
@@ -131,7 +130,7 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "The chapter discloses the formal equivalence between the minimization of variational free energy and the maximization of model evidence (or self-evidencing) in approximate Bayesian inference, revealing a connection between free energy and Bayesian perspectives on adaptive systems."
+          "statement": "Find a node's Markov blanket in a Bayesian network and compare variational free energy with observation surprise."
         }
       ],
       "prerequisites": [],
@@ -143,7 +142,7 @@
       "objectives": [
         {
           "objective_id": "obj-1",
-          "statement": "In this section, we recap the basic elements of Bayesian inference and its variational manifestations (Beal 2003, Wainwright and Jordan 2008). In doing so, we hope to provide some intuition for the role of free energy and to emphasize the importance of generative models in drawing inferences about the world."
+          "statement": "Compute the posterior and variational free energy in a binary model and identify when an observation is impossible."
         }
       ],
       "prerequisites": [],
@@ -155,55 +154,55 @@
       "from_unit": "parr-2022-chapter-01",
       "to_unit": "parr-2022-chapter-02",
       "kind": "soft",
-      "rationale": "Book order in TextbookContent/PlainText/1-ActInf22.txt, section 1.4: In chapter 2, we set out the low road perspective on Active Inference."
+      "rationale": "The suggested order follows the chapter numbers."
     },
     {
       "from_unit": "parr-2022-chapter-02",
       "to_unit": "parr-2022-chapter-03",
       "kind": "soft",
-      "rationale": "Book order in TextbookContent/PlainText/1-ActInf22.txt, section 1.4: In chapter 3, we will illustrate the complementary high road perspective on Active Inference."
+      "rationale": "The suggested order follows the chapter numbers."
     },
     {
       "from_unit": "parr-2022-chapter-03",
       "to_unit": "parr-2022-chapter-04",
       "kind": "soft",
-      "rationale": "Book order in TextbookContent/PlainText/1-ActInf22.txt, section 1.4: In chapter 4, we will unpack Active Inference more formally."
+      "rationale": "The suggested order follows the chapter numbers."
     },
     {
       "from_unit": "parr-2022-chapter-04",
       "to_unit": "parr-2022-chapter-05",
       "kind": "soft",
-      "rationale": "Book order in TextbookContent/PlainText/1-ActInf22.txt, section 1.4: In chapter 5, we will move from formal treatments to biological implications of Active Inference."
+      "rationale": "The suggested order follows the chapter numbers."
     },
     {
       "from_unit": "parr-2022-chapter-05",
       "to_unit": "parr-2022-chapter-06",
       "kind": "soft",
-      "rationale": "Book order in TextbookContent/PlainText/1-ActInf22.txt, section 1.4: In chapter 6, we introduce a recipe to build Active Inference models."
+      "rationale": "The suggested order follows the chapter numbers."
     },
     {
       "from_unit": "parr-2022-chapter-06",
       "to_unit": "parr-2022-chapter-07",
       "kind": "soft",
-      "rationale": "Book order in TextbookContent/PlainText/1-ActInf22.txt, section 1.4: In chapter 7, we discuss Active Inference models that address problems formulated in discrete time; for example, as hidden Markov models (HMMs) or partially observable Markov decision processes (POMDPs)."
+      "rationale": "The suggested order follows the chapter numbers."
     },
     {
       "from_unit": "parr-2022-chapter-07",
       "to_unit": "parr-2022-chapter-08",
       "kind": "soft",
-      "rationale": "Book order in TextbookContent/PlainText/1-ActInf22.txt, section 1.4: In chapter 8, we discuss Active Inference models that address problems formulated in continuous time, using stochastic differential equations."
+      "rationale": "The suggested order follows the chapter numbers."
     },
     {
       "from_unit": "parr-2022-chapter-08",
       "to_unit": "parr-2022-chapter-09",
       "kind": "soft",
-      "rationale": "Book order in TextbookContent/PlainText/1-ActInf22.txt, section 1.4: In chapter 9, we illustrate how to use Active Inference models to analyze data from behavioral experiments."
+      "rationale": "The suggested order follows the chapter numbers."
     },
     {
       "from_unit": "parr-2022-chapter-09",
       "to_unit": "parr-2022-chapter-10",
       "kind": "soft",
-      "rationale": "Book order in TextbookContent/PlainText/1-ActInf22.txt, section 1.4: In chapter 10, we discuss the relations between Active Inference and other theories in psychology, neuroscience, AI, and philosophy."
+      "rationale": "The suggested order follows the chapter numbers."
     }
   ],
   "glossary": []
