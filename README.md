@@ -64,7 +64,7 @@ run.sh                               — single gate entry point; CI calls its a
                                        plaintext, vfe, gnn)
 CONTRIBUTING.md                      — contribution scope and verification commands
 CITATION.cff                         — machine-readable citation metadata
-LICENSE                              — CC-BY-4.0
+LICENSE                              — CC-BY-4.0 for original Institute contributions
 TODO.md                              — project backlog and review log
 REVIEW_LOG_<date>.md                 — dated documentation review logs (2026-08-02, 2026-11-01)
 ```
@@ -236,9 +236,16 @@ book's derivations.
   PDF and cleaned with the historical cleaner. The current conservative cleaner
   removes only recognized footers and explicit pagination; no corpus regeneration
   was performed during its qualification.
-- **License:** this repository is released under CC-BY-4.0 (see `LICENSE`).
-  The underlying textbook is published open access by MIT Press; consult the PDF for
-  the book's own terms.
+- The Institute's original study notes, notebooks, scripts and documentation
+  are available under [CC BY 4.0](LICENSE). The textbook PDF and its plaintext
+  extracts are third-party material. Rights to that material come from the
+  rightsholder, independently of the Institute's contribution license.
+- Page 2 of the [tracked PDF](ActInf_Textbook_2022.pdf#page=2) carries a 2022
+  Massachusetts Institute of Technology copyright notice and requires written
+  publisher permission to reproduce the book. The MIT Press metadata for the
+  same open-access edition lists CC BY-NC-ND 4.0 without specifying the content
+  version. Confirm terms with the publisher for redistribution of this PDF or
+  the cleaned extracts. [Publisher metadata in Crossref](https://api.crossref.org/works/10.7551/mitpress/12441.001.0001)
 - **Cite the book:** Parr, T., Pezzulo, G., & Friston, K. J. (2022). *Active
   Inference: The Free Energy Principle in Mind, Brain, and Behavior*. MIT Press.
   Open-access edition: <https://doi.org/10.7551/mitpress/12441.001.0001>.
