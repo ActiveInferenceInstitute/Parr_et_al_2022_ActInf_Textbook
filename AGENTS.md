@@ -29,7 +29,9 @@ by default. [Local plaintext workflow](docs/guides/plaintext-content.md)
   and the standard-library Jupyter notes. Headless tests do not accept Pluto's UI.
 - `scripts/` holds the cleaner, Markdown/GNN checks and explicit-root education
   adapter with focused regressions. Use `./run.sh --list` for the exact registry.
-- `.aii/config.yaml` is the InstituteOS sidecar; `.github/workflows/ci.yml` calls the `./run.sh` arms — `lint`, `tests`, `docs`, `plaintext`, `vfe` and the pinned `gnn` conformance check (see `.github/GNN.md`) — on pushes to `main` and pull requests targeting `main`.
+- `.aii/config.yaml` is the InstituteOS sidecar. `.github/workflows/ci.yml` calls
+  the `lint`, `tests`, `docs`, `vfe` and pinned `gnn` arms on pushes and pull
+  requests to `main`. The `tests` arm includes the plaintext cleaner checks.
 
 ## Verification
 

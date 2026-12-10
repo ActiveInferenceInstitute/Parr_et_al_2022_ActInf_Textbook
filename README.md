@@ -53,7 +53,7 @@ scripts/
 run.sh                               — single gate entry point; CI calls its arms
 .aii/config.yaml                     — InstituteOS sidecar metadata manifest
 .github/workflows/ci.yml             — CI: calls the ./run.sh arms (lint, tests, docs,
-                                       plaintext, vfe, gnn)
+                                       vfe, gnn)
 CONTRIBUTING.md                      — contribution scope and verification commands
 CITATION.cff                         — machine-readable citation metadata
 LICENSE                              — CC-BY-4.0 for original Institute contributions
