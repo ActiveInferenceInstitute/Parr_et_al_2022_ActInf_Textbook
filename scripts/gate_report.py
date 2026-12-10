@@ -56,7 +56,6 @@ def main() -> int:
         print(f"{name:<10} {elapsed:7.2f}s  {status}", file=sys.stderr)
 
     pin = json.loads(PIN_PATH.read_text(encoding="utf-8"))
-    plaintext_files = sorted((ROOT / "TextbookContent" / "PlainText").glob("*.txt"))
     assertions = VFE_SUMMARY_RE.search(outputs.get("vfe", ""))
 
     lines = [
@@ -82,7 +81,6 @@ def main() -> int:
         "",
         "| Fact | Value | Source |",
         "| --- | --- | --- |",
-        f"| Plaintext files | {len(plaintext_files)} | `TextbookContent/PlainText/*.txt` |",
         f"| VFE assertions | {assertions.group(2) if assertions else 'not parsed'} | `./run.sh vfe` test summary |",
         f"| GNN pin schema | `{pin['schema']}` | `.github/gnn-pin.json` |",
         f"| GNN pin tag | `{pin['tag']}` | `.github/gnn-pin.json` |",

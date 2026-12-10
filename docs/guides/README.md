@@ -1,4 +1,5 @@
 # Guides
 
 - [Chapters — computational notes](chapters.md)
-- [Plaintext textbook content](plaintext-content.md)
+- [Reading plan](reading-plan.md)
+- [Working with local plaintext extracts](plaintext-content.md)

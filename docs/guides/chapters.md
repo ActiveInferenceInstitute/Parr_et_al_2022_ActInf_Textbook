@@ -1,8 +1,7 @@
 # Chapters — computational notes
 
-`Chapters/` holds the reading group's computational notes for the textbook. They
-are authored (unlike the generated plaintext) and are meant to be opened and run
-interactively.
+`Chapters/` holds the reading group's computational notes for the textbook. Open
+and run them alongside the chapter objectives. [Reading plan](reading-plan.md)
 
 ## Contents
 

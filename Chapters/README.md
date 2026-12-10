@@ -1,8 +1,7 @@
 # `Chapters/` — reading group computational notes
 
-Authored study material for the textbook, in contrast to the generated plaintext
-in [`../TextbookContent/`](../TextbookContent/). Overview and run instructions
-are in [`../docs/guides/chapters.md`](../docs/guides/chapters.md).
+Reading-group notebooks and their shared model. Consult the computational
+guide for setup and run instructions. [Computational notes](../docs/guides/chapters.md)
 
 | File | What it is |
 | --- | --- |

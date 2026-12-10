@@ -1,7 +1,6 @@
 # Parr et al. 2022 — Active Inference Textbook
 
-Study materials and extracted plaintext for the Active Inference Institute's reading
-group based on:
+Study materials for the Active Inference Institute's reading group based on:
 
 > Parr, T., Pezzulo, G., & Friston, K. J. (2022). *Active Inference: The Free
 > Energy Principle in Mind, Brain, and Behavior*. MIT Press.
@@ -9,20 +8,18 @@ group based on:
 
 ## About
 
-This repository is curated by the Active Inference Institute's Textbook Group. It
-collects the original open-access PDF, machine-readable plaintext extractions of its
-chapters and appendices, and computational notes (Julia / Jupyter) produced by the
-reading group.
+The Active Inference Institute's Textbook Group maintains the reading plan and
+computational notes for Julia and Jupyter. Read the book from the publisher.
+[MIT Press open-access edition](https://doi.org/10.7551/mitpress/12441.001.0001)
 
 ## Documentation
 
-- [Open-access textbook PDF](ActInf_Textbook_2022.pdf)
-- [Plaintext chapters and appendices](TextbookContent/PlainText/)
+- [Reading plan for the ten chapters](docs/guides/reading-plan.md)
 - [Manuscript source and rendering](docs/manuscript/README.md)
 
 - [`docs/README.md`](docs/README.md) — documentation hub and reading order.
   - [`docs/documentation-index.md`](docs/documentation-index.md) — flat index of every long-lived document.
-  - [`docs/guides/plaintext-content.md`](docs/guides/plaintext-content.md) — the generated plaintext tree and its integrity invariant.
+  - [`docs/guides/plaintext-content.md`](docs/guides/plaintext-content.md) — checks for locally supplied textbook extracts.
   - [`docs/guides/chapters.md`](docs/guides/chapters.md) — the computational notes and how to run them.
   - [`docs/development/validation.md`](docs/development/validation.md) — the `./run.sh` arms and the CI jobs that call them.
   - [`docs/_generated/GATES.md`](docs/_generated/GATES.md) — generated per-arm wall time and gate facts.
@@ -34,11 +31,6 @@ reading group.
 ## Repository layout
 
 ```
-ActInf_Textbook_2022.pdf            — the open-access textbook PDF (MIT Press)
-TextbookContent/PlainText/          — cleaned plaintext of the textbook:
-  1-ActInf22.txt .. 10-ActInf22.txt   … chapters 1–10 (file 1 also holds the front matter)
-  Appendix_A/B/C-ActInf22.txt        … appendices A–C
-  Notes-ActInf22.txt                 … the book's endnotes
 Chapters/
   README.md                          — folder guide for the computational notes
   VFE.jl                             — Pluto.jl notebook: Variational Free Energy Simulator
@@ -48,7 +40,7 @@ Chapters/
 docs/                                — repository documentation (hub: docs/README.md,
                                        flat index: docs/documentation-index.md)
 scripts/
-  clean_plaintext.py                 — reproducible PlainText cleaning pipeline
+  clean_plaintext.py                 — optional cleaner for locally supplied text
   test_clean_plaintext.py            — conservative cleaner regressions
   lint_sources.py                    — `./run.sh lint` arm: Python compiles, JSON parses
   check_docs.py                      — `./run.sh docs` arm: relative links and docs index
@@ -61,19 +53,13 @@ scripts/
 run.sh                               — single gate entry point; CI calls its arms
 .aii/config.yaml                     — InstituteOS sidecar metadata manifest
 .github/workflows/ci.yml             — CI: calls the ./run.sh arms (lint, tests, docs,
-                                       plaintext, vfe, gnn)
+                                       vfe, gnn)
 CONTRIBUTING.md                      — contribution scope and verification commands
 CITATION.cff                         — machine-readable citation metadata
 LICENSE                              — CC-BY-4.0 for original Institute contributions
 TODO.md                              — project backlog and review log
 REVIEW_LOG_<date>.md                 — dated documentation review logs (2026-08-02, 2026-11-01)
 ```
-
-The plaintext chapters are cleaned with `scripts/clean_plaintext.py` (MIT-Press
-download footers and explicitly labelled `Page N` / `Page N of M` lines removed,
-long prose lines wrapped; ambiguous bare numbers and Roman numerals are retained).
-To regenerate, re-extract from the PDF and run `python3 scripts/clean_plaintext.py --apply`
-(the default invocation is report-only; `--apply` writes the cleaned files in place).
 
 ## Running the computational notebooks
 
@@ -91,16 +77,14 @@ arms (`.github/workflows/ci.yml`):
 
 ```bash
 ./run.sh --list   # every arm and its exact command
-./run.sh fast     # lint + tests + plaintext + docs
+./run.sh fast     # lint + tests + docs
 COURSES_ROOT=/absolute/path/to/qualified/courses ./run.sh full
 ```
 
-`plaintext` checks the integrity invariant; `tests` runs hermetic cleaner, GNN
+`plaintext` runs the cleaner's tests on synthetic fixtures. `tests` also runs GNN
 protocol, Markdown and education-admission controls. `education` requires the
 explicit qualified producer and checks this actual checkout; `vfe` tests the shared
 model. `gnn` retains its separately provisioned pinned baseline (see `.github/GNN.md`).
-The original 2026-11-13 bounded qualification did not run a full gate, install GNN,
-regenerate the corpus or certify Pluto; the prepared Julia runtime has no Pluto.
 Arm details are in
 [`docs/development/validation.md`](docs/development/validation.md); measured wall times are in
 [`docs/_generated/GATES.md`](docs/_generated/GATES.md). The Pluto notebook
@@ -156,32 +140,11 @@ does not execute scientific notebooks, regenerate content or accept Pluto's UI.
 
 [`education-contract.json`](education-contract.json) declares adoption of the
 [Education workflow contract](https://github.com/ActiveInferenceInstitute/courses/blob/main/docs/workflows/education.md)
-owned by `courses`. [`specs/education/schema.json`](specs/education/schema.json)
-is a byte-identical copy of that lead's schema;
-[`specs/education/parr-2022.json`](specs/education/parr-2022.json) is an authored
-transcription, not a new curriculum.
-
-The bundle includes each numbered plaintext chapter and each computational
-notebook. Appendices, endnotes, front matter, and the Julia regression script
-are not separate chapter/notebook units. Titles retain the source wording
-(without chapter-number prefixes). Objectives quote the chapters' stated aims,
-joining extraction line breaks with spaces rather than inventing learner outcomes.
-The bundle's provenance revision identifies the source material transcribed.
-
-- Chapter objectives come from their introductions.
-- The blanket notebook uses the aim in the introduction to
-  [the high-road chapter](TextbookContent/PlainText/3-ActInf22.txt):
-  “The chapter discloses the formal equivalence…” through
-  “…Bayesian perspectives on adaptive systems.”
-- The VFE notebook uses the aim in “From Bayesian Inference to Free Energy” in
-  [the generative-models chapter](TextbookContent/PlainText/4-ActInf22.txt):
-  “In this section, we recap…” through “…drawing inferences about the world.”
-- Consecutive chapter edges follow “Structure of the Book” in
-  [the overview](TextbookContent/PlainText/1-ActInf22.txt); each rationale quotes
-  its next-chapter description. These are **soft**, advisory reading-order edges,
-  not mandatory prerequisites: the book explicitly permits skipping its formal
-  generative-models chapter. No notebook ordering or hard dependency is invented.
-- The glossary is empty; this migration does not author a new term corpus.
+owned by `courses`. The local [schema](specs/education/schema.json) is a
+byte-identical copy of the Courses schema. The [bundle](specs/education/parr-2022.json)
+records the reading group's ten chapter objectives and two notebook objectives.
+The nine advisory edges follow chapter order. Each unit links to its authored
+objective in the [reading plan](docs/guides/reading-plan.md) or the notebook.
 
 Select the qualified lead checkout explicitly; no sibling layout, installed
 package fallback, symlink arrangement, synchronization or local validator is used:
@@ -225,27 +188,16 @@ repository, or in the book behind it, needs a written specification.
 - [Active Inference Ontology](https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology)
   — the controlled term set the GNN documents annotate.
 
-The plaintext editions of *Active Inference: The Free Energy Principle in Mind,
-Brain, and Behavior* remain the source of record for the mathematics in this
-repository. A GNN document expresses a model in text; it does not replace the
-book's derivations.
+The published textbook is the source of record for the book's derivations.
+[MIT Press open-access edition](https://doi.org/10.7551/mitpress/12441.001.0001)
 
 ## Provenance and citation
 
-- **Source text:** the plaintext files were extracted from the open-access textbook
-  PDF and cleaned with the historical cleaner. The current conservative cleaner
-  removes only recognized footers and explicit pagination; no corpus regeneration
-  was performed during its qualification.
 - The Institute's original study notes, notebooks, scripts and documentation
-  are available under [CC BY 4.0](LICENSE). The textbook PDF and its plaintext
-  extracts are third-party material. Rights to that material come from the
-  rightsholder, independently of the Institute's contribution license.
-- Page 4 of the [tracked PDF](ActInf_Textbook_2022.pdf#page=4) carries a 2022
-  Massachusetts Institute of Technology copyright notice and requires written
-  publisher permission to reproduce the book. The MIT Press metadata for the
-  same open-access edition lists CC BY-NC-ND 4.0 without specifying the content
-  version. Confirm terms with the publisher for redistribution of this PDF or
-  the cleaned extracts. [Publisher metadata in Crossref](https://api.crossref.org/works/10.7551/mitpress/12441.001.0001)
+  are available under [CC BY 4.0](LICENSE).
+- The book is published open access by MIT Press. Its DOI record lists
+  CC BY-NC-ND 4.0 without specifying the content version. Read it and consult
+  the publisher's terms for reuse. [Edition](https://doi.org/10.7551/mitpress/12441.001.0001) · [Publisher metadata in Crossref](https://api.crossref.org/works/10.7551/mitpress/12441.001.0001)
 - **Cite the book:** Parr, T., Pezzulo, G., & Friston, K. J. (2022). *Active
   Inference: The Free Energy Principle in Mind, Brain, and Behavior*. MIT Press.
   Open-access edition: <https://doi.org/10.7551/mitpress/12441.001.0001>.

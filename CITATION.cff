@@ -3,6 +3,7 @@ message: "Please cite the MIT Press book for the textbook and this repository fo
 title: "Active Inference Textbook Group Study Materials"
 type: dataset
 repository-code: "https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook"
+license: CC-BY-4.0
 authors:
   - name: Active Inference Institute Textbook Group
 preferred-citation:

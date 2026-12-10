@@ -1,6 +1,6 @@
 # Documentation TODO — Parr et al. 2022 Active Inference Textbook
 
-**Last reviewed:** 2026-11-16
+**Last reviewed:** 2026-12-10
 
 This backlog records the 2026-08-02 documentation-deep review. Minor means a
 small correction such as a typo, broken link, or formatting issue. Medium means
@@ -111,13 +111,19 @@ cross-cutting refactor.
 M1–M14 above remain dated history. No generated measurements or release evidence
 were renewed by this focused qualification.
 
+## Publisher edition and current study materials
+
+The reading group now links to the publisher edition. The Education bundle
+keeps its chapter and notebook identities and records authored study objectives.
+[Reading plan](docs/guides/reading-plan.md) · [Publisher edition](https://doi.org/10.7551/mitpress/12441.001.0001)
+
 ## Open / deferred
 
 - J1 remains deferred for the reason above: `docs/` is plain Markdown and
   `./run.sh docs` checks its links and index coverage, but there is no hosted
   site.
 - There is no `types` arm and no style linter: the repository ships nothing that
-  would consume either, so `./run.sh lint` stops at syntax and JSON validity.
+  would consume either. See the current [lint scope](docs/development/validation.md#arms-and-boundaries).
 - `Chapters/VFE.jl` is deliberately **not** converted to a GNN document: it is
   an interactive Pluto.jl notebook and a specification would remove the
   interactivity the reading group uses. See `REVIEW_LOG_2026-11-01.md`. Do not

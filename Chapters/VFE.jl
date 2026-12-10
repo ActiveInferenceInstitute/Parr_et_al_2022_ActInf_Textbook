@@ -22,7 +22,11 @@ begin
 end
 
 # ╔═╡ eef8d8e0-fe99-11ec-1f32-a503a0e87c44
-md"# Variational Free Energy Simulator"
+md"""
+# Variational Free Energy Simulator
+
+Compute the posterior and variational free energy in a binary model and identify when an observation is impossible.
+"""
 
 # ╔═╡ af0ace34-59b5-46f9-872b-5ce5fc245274
 md"""
