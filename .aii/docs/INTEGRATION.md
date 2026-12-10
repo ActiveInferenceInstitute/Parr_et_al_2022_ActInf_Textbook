@@ -53,6 +53,12 @@
 | `scripts/check_gnn_conformance.py` | `tool` | GNN arm - pinned parser conformance read from .github/gnn-pin.json. |
 | `scripts/gate_report.py` | `tool` | Report arm - writes docs/_generated/GATES.md with measured wall times. |
 | `docs` | `doc` | Documentation hub, flat index, and topic guides (plaintext content, chapters, validation). |
+| `docs/documentation-index.md` | `doc` | Index of the long-lived documentation. |
+| `docs/development/validation.md` | `doc` | Validation entry points and gate coverage. |
+| `docs/guides/chapters.md` | `doc` | Computational notes and how to run them. |
+| `docs/guides/plaintext-content.md` | `doc` | Textbook extract provenance, workflow, and integrity checks. |
+| `docs/_generated/GATES.md` | `doc` | Generated measurements for the validation gates. |
+| `.github/GNN.md` | `doc` | Pinned GNN conformance scope. |
 | `.github/workflows/ci.yml` | `code` | CI workflow calling the ./run.sh arms (lint, docs, plaintext, vfe, gnn). |
 | `CONTRIBUTING.md` | `doc` | Contribution scope, conventions, and verification commands. |
 | `CITATION.cff` | `doc` | Machine-readable citation metadata for the textbook and this repository. |
