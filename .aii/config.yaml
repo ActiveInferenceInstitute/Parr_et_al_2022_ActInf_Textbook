@@ -1,7 +1,7 @@
 # AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
 meta:
   sidecar_version: 1.2.1
-  updated: '2026-11-12'
+  updated: '2026-12-10'
 repo:
   name: Parr_et_al_2022_ActInf_Textbook
   slug: parr-et-al-2022-actinf-textbook
@@ -35,7 +35,7 @@ artifacts:
   description: Repository overview.
 - path: LICENSE
   kind: doc
-  description: CC-BY-4.0 license for repository content.
+  description: CC BY 4.0 license for original Institute contributions.
 - path: ActInf_Textbook_2022.pdf
   kind: doc
   description: Open-access textbook PDF (Parr, Pezzulo & Friston 2022, MIT Press).
@@ -73,6 +73,24 @@ artifacts:
   kind: doc
   description: Documentation hub, flat index, and topic guides (plaintext content,
     chapters, validation).
+- path: docs/documentation-index.md
+  kind: doc
+  description: Index of the long-lived documentation.
+- path: docs/development/validation.md
+  kind: doc
+  description: Validation entry points and gate coverage.
+- path: docs/guides/chapters.md
+  kind: doc
+  description: Computational notes and how to run them.
+- path: docs/guides/plaintext-content.md
+  kind: doc
+  description: Textbook extract provenance, workflow, and integrity checks.
+- path: docs/_generated/GATES.md
+  kind: doc
+  description: Generated measurements for the validation gates.
+- path: .github/GNN.md
+  kind: doc
+  description: Pinned GNN conformance scope.
 - path: .github/workflows/ci.yml
   kind: code
   description: CI workflow calling the ./run.sh arms (lint, docs, plaintext, vfe,
@@ -96,7 +114,7 @@ artifacts:
   kind: doc
   description: Repository artifact.
 provenance:
-  license: CC-BY-4.0
+  license: NOASSERTION
   citation:
     doi: 10.7551/mitpress/12441.001.0001
     text: Active Inference Institute — Parr_et_al_2022_ActInf_Textbook.
@@ -118,14 +136,7 @@ tasks:
 docs:
 - README.md
 - AGENTS.md
-- ../CONTRIBUTING.md
 - docs/README.md
-- ../docs/documentation-index.md
-- ../docs/development/validation.md
-- ../docs/guides/chapters.md
-- ../docs/guides/plaintext-content.md
-- ../docs/_generated/GATES.md
-- ../.github/GNN.md
 - docs/AGENTS.md
 - docs/INTEGRATION.md
 schema: aii-sidecar/v1

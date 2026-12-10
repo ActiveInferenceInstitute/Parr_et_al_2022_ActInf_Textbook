@@ -1,7 +1,7 @@
 # .aii — InstituteOS sidecar
 
-This folder is the committed [InstituteOS](https://github.com/ActiveInferenceInstitute/InstituteOS)
-sidecar for **`ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook`**. It records curated institutional metadata that the GitHub
+This folder is the committed InstituteOS sidecar for **`ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook`**.
+It records curated institutional metadata that the GitHub
 API cannot provide — identity, category, maturity, ecosystem relations, key artifacts,
 provenance, and portable tasks — so InstituteOS can federate a unified view across
 Institute repositories without touching this project's own content. The schema is
@@ -24,7 +24,7 @@ Institute repositories without touching this project's own content. The schema i
 | Category | `education` |
 | Status | `active` |
 | Maturity | `released` |
-| License | `CC-BY-4.0` |
+| License | `NOASSERTION` |
 | Default branch | `main` |
 | Homepage | — |
 | Tags | `parr`, `2022`, `actinf`, `textbook`, `julia` |
@@ -43,8 +43,8 @@ Institute repositories without touching this project's own content. The schema i
 
 ## Links
 
-- **github:** https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook
-- **website:** https://www.activeinference.org
+- **github:** <https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook>
+- **website:** <https://www.activeinference.org>
 
 ## Validate
 

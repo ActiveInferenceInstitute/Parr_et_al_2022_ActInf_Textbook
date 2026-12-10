@@ -4,6 +4,9 @@
 open-access textbook, cleaned from the PDF of record. The files are **generated,
 not authored** — do not hand-edit them.
 
+The extracts contain MIT Press textbook material and follow the publisher's
+terms. [Textbook provenance and citation](../../README.md#provenance-and-citation)
+
 ## Files
 
 | File | Source |
