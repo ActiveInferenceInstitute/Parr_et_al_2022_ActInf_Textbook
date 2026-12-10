@@ -1,7 +1,7 @@
 # AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
 meta:
   sidecar_version: 1.2.1
-  updated: '2026-11-12'
+  updated: '2026-12-10'
 repo:
   name: Parr_et_al_2022_ActInf_Textbook
   slug: parr-et-al-2022-actinf-textbook
@@ -35,7 +35,7 @@ artifacts:
   description: Repository overview.
 - path: LICENSE
   kind: doc
-  description: CC-BY-4.0 license for repository content.
+  description: CC BY 4.0 license for original Institute contributions.
 - path: ActInf_Textbook_2022.pdf
   kind: doc
   description: Open-access textbook PDF (Parr, Pezzulo & Friston 2022, MIT Press).
@@ -96,7 +96,7 @@ artifacts:
   kind: doc
   description: Repository artifact.
 provenance:
-  license: CC-BY-4.0
+  license: NOASSERTION
   citation:
     doi: 10.7551/mitpress/12441.001.0001
     text: Active Inference Institute — Parr_et_al_2022_ActInf_Textbook.

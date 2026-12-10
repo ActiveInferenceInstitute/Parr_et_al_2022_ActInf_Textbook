@@ -49,5 +49,7 @@ were run. Keep commits focused; use a conventional prefix such as `docs:`,
 
 ## Licensing
 
-By contributing, you agree that your contribution is made available under the
-repository's CC BY 4.0 license. See `LICENSE` for the license text.
+By contributing original material, you agree to make it available under
+[CC BY 4.0](LICENSE). Record the source and applicable permissions for any
+third-party material you propose to add. The textbook PDF and plaintext
+extracts follow the publisher's terms. [Textbook provenance and citation](README.md#provenance-and-citation)

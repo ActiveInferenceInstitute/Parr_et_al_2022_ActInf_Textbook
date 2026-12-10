@@ -12,7 +12,7 @@
 | Steward | Active Inference Institute |
 | Default branch | `main` |
 | Current release | — |
-| License | `CC-BY-4.0` |
+| License | `NOASSERTION` |
 | Citation | Active Inference Institute — Parr_et_al_2022_ActInf_Textbook. |
 
 ## Federation
@@ -40,7 +40,7 @@
 | Path | Kind | Description |
 | --- | --- | --- |
 | `README.md` | `doc` | Repository overview. |
-| `LICENSE` | `doc` | CC-BY-4.0 license for repository content. |
+| `LICENSE` | `doc` | CC BY 4.0 license for original Institute contributions. |
 | `ActInf_Textbook_2022.pdf` | `doc` | Open-access textbook PDF (Parr, Pezzulo & Friston 2022, MIT Press). |
 | `TextbookContent/PlainText/` | `data` | Plaintext extractions of chapters 1-10, appendices A-C, and notes. |
 | `Chapters/VFE.jl` | `code` | Pluto.jl notebook - Variational Free Energy Simulator. |
