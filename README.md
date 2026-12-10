@@ -240,7 +240,7 @@ book's derivations.
   are available under [CC BY 4.0](LICENSE). The textbook PDF and its plaintext
   extracts are third-party material. Rights to that material come from the
   rightsholder, independently of the Institute's contribution license.
-- Page 2 of the [tracked PDF](ActInf_Textbook_2022.pdf#page=2) carries a 2022
+- Page 4 of the [tracked PDF](ActInf_Textbook_2022.pdf#page=4) carries a 2022
   Massachusetts Institute of Technology copyright notice and requires written
   publisher permission to reproduce the book. The MIT Press metadata for the
   same open-access edition lists CC BY-NC-ND 4.0 without specifying the content
