@@ -31,7 +31,8 @@ def expected():
                          for u, v in ((x, y), (1 - x, 1 - y)) if u)
 
     result = dict(evidence=0.5, posterior=0.75, joint_1=3/8, joint_2=1/8,
-                  supported=math.log(4), unsupported=math.inf, subnormal=-math.log(1e-320))
+                  supported=math.log(4), unsupported=math.inf,
+                  subnormal_exponent=-320, subnormal=-math.log(1e-320))
     for k in range(201):
         result[f"F_{k}"] = kl(k / 200, 0.75) + math.log(2)
     for name, prediction, accuracy, q in (("sense", 0.5, 0.75, 0.5),

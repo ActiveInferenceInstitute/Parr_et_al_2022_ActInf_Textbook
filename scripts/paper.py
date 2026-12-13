@@ -3,7 +3,6 @@
 import argparse
 from html.parser import HTMLParser
 import json
-import math
 import re
 from urllib.parse import unquote
 
@@ -24,7 +23,7 @@ def evidence():
     return {
         "source_csv_sha256": digest(VALUES),
         "grid_size": sum(key.startswith("F_") for key in d),
-        "input_exponent": int(format(math.exp(-d["subnormal"]), "e").split("e")[1]),
+        "input_exponent": int(d["subnormal_exponent"]),
         "future_specialization": {"reference": "parr2019", "equations": [19, 20]},
         "observed_gap": round(d["F_100"] - d["F_150"], 5),
         "information_difference": round(d["blind_total"] - d["sense_total"], 5),

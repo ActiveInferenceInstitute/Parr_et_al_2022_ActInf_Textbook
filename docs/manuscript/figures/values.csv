@@ -5,6 +5,7 @@ joint_1,0.375
 joint_2,0.125
 supported,1.3862943611198906
 unsupported,Inf
+subnormal_exponent,-320
 subnormal,736.8272408909739
 F_0,2.0794415416798357
 F_1,2.0424694142893283

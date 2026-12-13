@@ -5,6 +5,8 @@ using .VFEModel
 prior = [0.5 0.5]
 sensor = [0.75 0.25; 0.25 0.75]
 observed = infer_observation(prior, sensor)
+subnormal_exponent = -320
+tiny_weight = parse(Float64, "1e$subnormal_exponent")
 println("quantity,value")
 for (name, value) in (
     ("evidence", observed.marginal_probability),
@@ -13,7 +15,8 @@ for (name, value) in (
     ("joint_2", observed.joint_probability[2]),
     ("supported", vfe(1.0, [0.25, 0.0])),
     ("unsupported", vfe(0.5, [0.25, 0.0])),
-    ("subnormal", vfe(1.0, [1e-320, 0.25])),
+    ("subnormal_exponent", subnormal_exponent),
+    ("subnormal", vfe(1.0, [tiny_weight, 0.25])),
 )
     println(name, ",", value)
 end
