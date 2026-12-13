@@ -36,6 +36,20 @@ end
         @test all(isfinite(vfe(q, joint)) for q in 0.01:0.01:0.99)
     end
 
+    @testset "Finite positive support and the binary study plates" begin
+        observed = infer_observation([0.5 0.5], [0.75 0.25; 0.25 0.75])
+        @test observed.joint_probability == [3/8, 1/8]
+        @test observed.posterior == [3/4, 1/4]
+        @test vfe(0.75, observed.joint_probability) ≈ log(2)
+        @test vfe(0.5, observed.joint_probability) - log(2) ≈ log(4/3) / 2
+        for w in (1e-320, nextfloat(0.0))
+            # 1/w overflows Float64 even though the log contribution is finite.
+            @test isfinite(vfe(1.0, [w, 0.25]))
+            @test vfe(1.0, [w, 0.25]) ≈ -log(w)
+            @test vfe(0.0, [0.25, w]) ≈ -log(w)
+        end
+    end
+
     @testset "Boundary support and impossible observations" begin
         @test xlogy(0.0, 0.0) == 0.0
         @test xlogy(0.0, 0.5) == 0.0
