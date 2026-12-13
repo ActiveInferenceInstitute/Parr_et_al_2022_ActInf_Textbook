@@ -1,17 +1,38 @@
-# Reproducible Study Materials for the Active Inference Textbook
+# What one observation changes
 
-This manuscript describes the reading-group study materials and their verification. It cites the open-access textbook as an independent source.
+The [observed exercise](02_binary_inference.md) and [future experiment](02b_future_readings.md)
+use the same sensor to ask different questions. Read [the abstract](00_abstract.md),
+[study materials](01_materials.md), [verification](03_verification.md), [limits](04_limits.md)
+and [references](99_references.md) for context.
 
+The [cover](figures/cover.png) is followed by four visual abstracts in the
+order declared in [config.yaml](config.yaml).
 
+| Page | Calculation | What to look for |
+|---|---|---|
+| 2 | [Joint weights](front_update.md) | The observed column determines the evidence. |
+| 3 | [Variational minimum](front_minimum.md) | A fixed observation gives a posterior divergence. |
+| 4 | [Future sensors](front_future.md) | A new state prior and a candidate belief play different roles. |
+| 5 | [Support limits](front_support.md) | A tiny positive weight can have a finite log cost even when its reciprocal overflows. |
 
-The numbered Markdown sections assemble in filename order. `config.yaml` defines
-publication metadata and PDF output. `preamble.md` supplies LaTeX configuration,
-and `references.bib` supplies machine-readable citations.
+## Verify or regenerate figures
+
+From the project root, run `./run.sh vfe` for the shared Julia model and the
+figure-data regressions. Run `python3 scripts/binary_plates.py` for independent
+analytic checks on [the input table](figures/values.csv) and source and PNG
+checksums. These checks require only Julia and the Python standard library.
+
+The [companion script](../../scripts/paper_values.jl) prints the table. From
+the pinned renderer environment below, run `scripts/draw_binary.py` without
+arguments to compare new image bytes with this edition. Use `--write` only
+when refreshing the checked-in data, images and [manifest](figures/hashes.json).
+Different plotting-library versions can produce different image bytes.
 
 ## Render and verify
 
-From the root of a clean source checkout, with Git, uv, Pandoc, XeLaTeX, BibTeX,
-and the [Template LaTeX dependencies](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/guides/startup-and-setup.md):
+Start in a clean, disposable checkout. The render writes beneath `output/`.
+Use Git, Julia, uv, Node.js with npm, Pandoc, pandoc-crossref, XeLaTeX,
+BibTeX and the [Template LaTeX dependencies](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/guides/startup-and-setup.md).
 
 ```bash
 source_checkout="$(pwd -P)"
@@ -20,17 +41,20 @@ renderer_checkout="$(mktemp -d)/template"
 git init -q "$renderer_checkout"
 git -C "$renderer_checkout" remote add origin https://github.com/docxology/template.git
 git -C "$renderer_checkout" fetch --depth=1 --filter=blob:none origin 87704feae0a4490ef7dad9c931d268e8c30273c2
-git -C "$renderer_checkout" sparse-checkout set docs infrastructure scripts
+git -C "$renderer_checkout" sparse-checkout set docs infrastructure scripts projects
 git -C "$renderer_checkout" checkout --detach FETCH_HEAD
 cd "$renderer_checkout"
-uv sync --locked --no-dev
+uv sync --locked
+npm ci --ignore-scripts --no-audit --no-fund
 mkdir -p projects/working
 ln -s "$source_checkout" "projects/working/$slug"
+.venv/bin/python "$source_checkout/scripts/draw_binary.py"
+.venv/bin/python "$source_checkout/scripts/paper.py" stage
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project "working/$slug"
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "working/$slug"
+.venv/bin/python "$source_checkout/scripts/paper.py" verify
 ```
 
-Read the assembled PDF at `output/pdf/${slug}_combined.pdf` in the source checkout.
-Its validation report and source-bound provenance receipt are in `output/reports/`.
-The build writes generated artifacts under `output/`. Use a disposable source
-checkout if the project is already using that directory for other output.
+The source checkout contains the assembled PDF at
+`output/pdf/${slug}_combined.pdf`, the HTML reader at `output/web/index.html`
+and the validation and provenance records under `output/reports/`.

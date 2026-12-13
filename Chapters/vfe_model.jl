@@ -13,7 +13,12 @@ function infer_observation(prior, likelihood)
 end
 
 """Return x * log(x / y), with a zero-mass term equal to zero even when y is zero."""
-xlogy(x, y) = iszero(x) ? zero(x) : x * log(x / y)
+function xlogy(x, y)
+    iszero(x) && return zero(x)
+    # A positive subnormal y can make x/y overflow, even though its log is
+    # finite. Keep the zero-support limit and avoid forming the ratio.
+    return x * (log(x) - log(y))
+end
 
 """Binary variational free energy sum_x Q(x) log(Q(x) / P(x, y)).
 
