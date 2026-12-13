@@ -49,3 +49,12 @@ COURSES_ROOT=/absolute/path/to/qualified/courses ./run.sh full
 - [Guides](guides/README.md)
 - [Development](development/README.md)
 - [Manuscript source and render](manuscript/README.md)
+
+## Can the binary update be checked without a notebook?
+
+Use the [binary inference exercise](manuscript/02_binary_inference.md) to
+multiply each prior mass by the likelihood of the observation. The sum is
+the evidence. For positive evidence, divide each product by the sum. For
+zero evidence the model returns no posterior. The
+[verification notes](manuscript/03_verification.md) explain how to check
+both cases in Julia without opening Pluto.
