@@ -1,0 +1,34 @@
+{
+  "schema": "aii-host-skill-bundle/v1",
+  "host_repository": "ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
+  "host_baseline": "1d89f07a102828509bbce26763de53fd2d31efea",
+  "skills_source": {
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
+  },
+  "selected_ids": [
+    "aii-choose-learning-path"
+  ],
+  "selection": {
+    "repository": "ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
+    "revision": "b7b2d3fdbb130598dd3cc106bea59f4de3258239",
+    "url": "https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook/blob/b7b2d3fdbb130598dd3cc106bea59f4de3258239/docs/guides/reading-plan.md",
+    "direct_skills": [
+      "aii-choose-learning-path"
+    ],
+    "prerequisite_skills": [],
+    "routes": [
+      {
+        "route_id": "repo-486987976",
+        "revision": "b7b2d3fdbb130598dd3cc106bea59f4de3258239",
+        "url": "https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook/blob/b7b2d3fdbb130598dd3cc106bea59f4de3258239/docs/guides/reading-plan.md",
+        "runtime": null,
+        "skills": [
+          "aii-choose-learning-path"
+        ],
+        "qualification": "reference",
+        "run_ids": []
+      }
+    ]
+  }
+}

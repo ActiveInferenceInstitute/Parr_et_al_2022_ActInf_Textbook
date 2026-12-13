@@ -214,3 +214,7 @@ for this repository (schema `aii_platform.aii_sidecar`, marker `aii-sidecar/v1`)
 records the federated relationships, artifact inventory, and provenance for the
 Institute's catalog. The rendered companion is
 [`.aii/docs/INTEGRATION.md`](.aii/docs/INTEGRATION.md).
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.
