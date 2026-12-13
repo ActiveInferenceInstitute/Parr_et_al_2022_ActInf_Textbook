@@ -3,6 +3,7 @@
 import argparse
 from html.parser import HTMLParser
 import json
+import math
 import re
 from urllib.parse import unquote
 
@@ -10,10 +11,26 @@ from PIL import Image
 from pypdf import PdfReader
 import yaml
 
-from binary_plates import FIGURES, NAMES, PAPER, ROOT, check, digest, require
+from binary_plates import FIGURES, NAMES, PAPER, ROOT, VALUES, check, digest, require
 
 OUTPUT = ROOT / "output"
 REGISTRY = OUTPUT / "figures/figure_registry.json"
+EVIDENCE = OUTPUT / "data/binary_inference.json"
+
+
+def evidence():
+    """Bind the displayed rounding to the Julia values and their independent checks."""
+    d = check()
+    return {
+        "source_csv_sha256": digest(VALUES),
+        "grid_size": sum(key.startswith("F_") for key in d),
+        "input_exponent": int(format(math.exp(-d["subnormal"]), "e").split("e")[1]),
+        "future_specialization": {"reference": "parr2019", "equations": [19, 20]},
+        "observed_gap": round(d["F_100"] - d["F_150"], 5),
+        "information_difference": round(d["blind_total"] - d["sense_total"], 5),
+        "future_components": {key: round(d[key], 5) for key in d if key.startswith("candidate_")},
+        "observed_grid": [d[f"F_{i}"] for i in range(201)],
+    }
 
 
 def registry():
@@ -38,6 +55,8 @@ def registry():
 
 
 def stage(entries):
+    EVIDENCE.parent.mkdir(parents=True, exist_ok=True)
+    EVIDENCE.write_text(json.dumps(evidence(), indent=2, sort_keys=True) + "\n")
     REGISTRY.parent.mkdir(parents=True, exist_ok=True)
     for entry in entries["figures"]:
         name = entry["filename"]
@@ -58,6 +77,7 @@ class Figures(HTMLParser):
 
 
 def verify(entries):
+    require(evidence() == json.loads(EVIDENCE.read_text()), "Stale numerical evidence")
     summary = json.loads((OUTPUT / "reports/validation_report.json").read_text())["summary"]
     require(summary["all_passed"] and not summary["figure_issues_count"], "Validation issues")
     require(entries == json.loads(REGISTRY.read_text()), "Figure registry has changed")
