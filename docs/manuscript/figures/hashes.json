@@ -8,9 +8,9 @@
   },
   "inputs": {
     "Chapters/vfe_model.jl": "4759c14d7ee65e6b62a76859799ad7c2f242c21ad09bdb4be792a66925840ac3",
-    "docs/manuscript/figures/values.csv": "ed8ada8142135a3f4414d255964b9081cb1031d8c3c813fb42ba593d5b0805bf",
-    "scripts/binary_plates.py": "c984089d7d2357d58579ccf89b7d45f23171ba26bc306e55e20ddf9533aedafe",
+    "docs/manuscript/figures/values.csv": "53025ddf2b71645ae48d2016b40edfbbb8ccfdeebf264f518e7170be2243174b",
+    "scripts/binary_plates.py": "6b46df47b188bb75758a636822b61f88fc7529098169a86e3a1529e2bdc5023b",
     "scripts/draw_binary.py": "6eee23947e55d56061540ca2418c86caf73f0f0d079ffa644de62442d01809c1",
-    "scripts/paper_values.jl": "ea2f0d54a83319fe8fc9bdbd2e48233208c9c4354a12a1b244cbab5b284bec13"
+    "scripts/paper_values.jl": "fa3bd2b0e7094ac15195c0498c9dfb9b0d5c8f48689903cbc4c75fa387e0f4b5"
   }
 }

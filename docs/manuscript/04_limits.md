@@ -8,8 +8,12 @@ validate empirical active-inference models. The headless checks cover the shared
 calculation. Interactive slider behavior and visual layout require inspection
 in the notebook UI.
 
-In the sensor extension, uniform preferences and a symmetric channel make
-both predictive reading laws identical. Changing either assumption can
-alter the risk terms. More generally, a positive common score offset leaves
-a fixed policy ranking unchanged. That observation alone cannot establish
+In the sensor extension, a fair state prior and symmetric sensor rows
+give the same predictive reading law for both experiments. Uniform
+preferences then make both risks zero. For a non-uniform preference
+distribution with positive support those risks become equal and positive.
+A skewed state prior can separate the predictions and their risks.
+
+For a fixed set of policies and precision, adding a common offset to the
+scores cancels in the normalized softmax. This invariance does not establish
 equivalence between objectives that optimize over different state beliefs.
