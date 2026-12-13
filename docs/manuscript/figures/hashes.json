@@ -1,0 +1,16 @@
+{
+  "images": {
+    "cover": "098e9e5912b715d43072a261fa9106f3c17336790227eaf2e3b00e8e0a3e655a",
+    "future": "27b3daade03706c6299ceb4abfb538a478c435e6e9b69822434a3aff8967880f",
+    "minimum": "01d4b07c356b0a3376caf75cf078739700493ea4353d10e7bb3279126388cd5b",
+    "support": "8688401293e98fa48afe0d4a102e6422e5daebee2d15b12f58952e1612e333ae",
+    "update": "2e932d6a83dbbb16719435c5a07f17bf8fc8ab7bce4661657d99718c68aed807"
+  },
+  "inputs": {
+    "Chapters/vfe_model.jl": "4759c14d7ee65e6b62a76859799ad7c2f242c21ad09bdb4be792a66925840ac3",
+    "docs/manuscript/figures/values.csv": "ed8ada8142135a3f4414d255964b9081cb1031d8c3c813fb42ba593d5b0805bf",
+    "scripts/binary_plates.py": "c984089d7d2357d58579ccf89b7d45f23171ba26bc306e55e20ddf9533aedafe",
+    "scripts/draw_binary.py": "6eee23947e55d56061540ca2418c86caf73f0f0d079ffa644de62442d01809c1",
+    "scripts/paper_values.jl": "ea2f0d54a83319fe8fc9bdbd2e48233208c9c4354a12a1b244cbab5b284bec13"
+  }
+}

@@ -50,6 +50,23 @@ end
         end
     end
 
+    @testset "Reading-group figure data" begin
+        directory = joinpath(@__DIR__, "..", "docs", "manuscript", "figures")
+        rows = readlines(joinpath(directory, "values.csv"))
+        data = Dict(k => parse(Float64, v) for (k, v) in split.(rows[2:end], ","))
+        @test length(data) == length(rows) - 1
+        for k in 0:200
+            @test data["F_$k"] ≈ vfe(k/200, [3/8, 1/8])
+        end
+        # Before a reading, expected information uses posterior-to-prior KL.
+        info = 0.75 * log(1.5) + 0.25 * log(0.5)
+        @test data["blind_total"] - data["sense_total"] ≈ info
+        @test data["candidate_prediction"] ≈ 5/8
+        @test data["candidate_state_kl"] ≈ info
+        @test data["candidate_risk"] ≈ (5/8)*log(5/4) + (3/8)*log(3/4)
+        @test data["candidate_total"] ≈ log(2) + data["candidate_risk"]
+    end
+
     @testset "Boundary support and impossible observations" begin
         @test xlogy(0.0, 0.0) == 0.0
         @test xlogy(0.0, 0.5) == 0.0

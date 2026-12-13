@@ -1,6 +1,14 @@
 paper:
-  title: "Reproducible Study Materials for the Active Inference Textbook"
-  subtitle: "Chapter objectives, binary-state inference and verification in the reading-group repository"
+  title: "What one observation changes"
+  subtitle: "A binary inference exercise for readers of the Active Inference textbook"
+  cover:
+    image: figures/cover.png
+    alt: "A binary reading changes the state odds from one to one to three to one. Band widths show the prior and posterior. Evidence is one half and the minimum free energy is log two nats."
+  frontmatter:
+    - front_update.md
+    - front_minimum.md
+    - front_future.md
+    - front_support.md
 
 authors:
   - name: "Active Inference Institute Textbook Group"
@@ -18,7 +26,13 @@ manuscript_dir: "docs/manuscript"
 render:
   formats:
     pdf: true
-    html: false
+    html: true
     slides: false
     docx: false
     epub: false
+
+rendering:
+  section_breaks: false
+  include_date: false
+  cover_height_fraction: 0.60
+  front_matter_figure_height_fraction: 0.69

@@ -16,6 +16,7 @@ computational notes for Julia and Jupyter. Read the book from the publisher.
 
 - [Reading plan for the ten chapters](docs/guides/reading-plan.md)
 - [Manuscript source and rendering](docs/manuscript/README.md)
+- [From one observed reading to future experiments](docs/manuscript/02b_future_readings.md)
 
 - [`docs/README.md`](docs/README.md) — documentation hub and reading order.
   - [`docs/documentation-index.md`](docs/documentation-index.md) — flat index of every long-lived document.
@@ -40,6 +41,10 @@ Chapters/
 docs/                                — repository documentation (hub: docs/README.md,
                                        flat index: docs/documentation-index.md)
 scripts/
+  paper_values.jl                    — shared VFE sweep and prospective sensor example
+  binary_plates.py                   — independent identities and figure checksums
+  draw_binary.py                     — draw or reproduce the five opening graphics
+  paper.py                           — prepare and check the PDF and HTML editions
   clean_plaintext.py                 — optional cleaner for locally supplied text
   test_clean_plaintext.py            — conservative cleaner regressions
   lint_sources.py                    — `./run.sh lint` arm: Python compiles, JSON parses
