@@ -11,7 +11,9 @@ paper:
     - front_support.md
 
 authors:
-  - name: "Active Inference Institute Textbook Group"
+  - name: "Textbook Group"
+    affiliation: "Active Inference Institute"
+    orcid_status: "not applicable to a group"
 
 publication:
   repository_url: "https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook"
@@ -24,6 +26,8 @@ metadata:
 manuscript_dir: "docs/manuscript"
 
 render:
+  html:
+    asset_mode: local
   formats:
     pdf: true
     html: true

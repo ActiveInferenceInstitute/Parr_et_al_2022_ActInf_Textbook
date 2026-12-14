@@ -15,7 +15,7 @@ law the expected free energy is
 
 $$
 G_A=R_A(p)+B_A(p)=\log 2-I_p(X;Y).
-$$
+$$ {#eq:sensor-expected-free-energy}
 
 The second equality uses uniform preferences and the identity
 $I_p(X;Y)=H(Q_p)-B_A(p)$. Both sensors give $Q_p=C$. The blind one has
@@ -34,7 +34,7 @@ contribution in this independent-state example is
 
 $$
 J_A(b)=D_{\mathrm{KL}}(b\Vert p)+R_A(b)+B_A(b).
-$$
+$$ {#eq:generalized-future-term}
 
 At $b=p$ this term agrees with $G_A$. For the informative sensor, taking
 $b=(3/4,1/4)$ gives $Q_b=(5/8,3/8)$. The state complexity is 0.13081,

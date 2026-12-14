@@ -15,7 +15,7 @@ positive evidence separates the data term from the cost of approximation.
 $$
 F(Q,y)=\sum_x Q_x(\log Q_x-\log w_x)
       = D_{\mathrm{KL}}(Q\Vert r)-\log Z .
-$$
+$$ {#eq:binary-observed-vfe}
 
 For positive weights and interior $q$, differentiating gives
 $F'(q)=\log(q/(1-q))-\log(w_1/w_2)$ and
