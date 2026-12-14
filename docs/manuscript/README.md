@@ -58,3 +58,17 @@ uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "working
 The source checkout contains the assembled PDF at
 `output/pdf/${slug}_combined.pdf`, the HTML reader at `output/web/index.html`
 and the validation and provenance records under `output/reports/`.
+
+## Reading the equations offline
+
+Keep the full `output/web/` directory together. Serve it on the loopback
+interface to load the locally bundled MathJax scripts and fonts, then open
+[the local edition](http://127.0.0.1:8000/) in a browser.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory output/web
+```
+
+The PDF and HTML use the same numbered displays. To cite a particular
+formula, use the stable `eq:` identifier on its Markdown display. The
+printed number can change when a section moves.
