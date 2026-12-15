@@ -1,5 +1,5 @@
 {
-  "host_baseline": "438045879c42442c31771ea30dde1d0525a15acd",
+  "host_baseline": "d4a747aa487ef0d105d99fc5f6f1f5e4a7ffbd0c",
   "host_repository": "ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -28,7 +28,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook/blob/b7b2d3fdbb130598dd3cc106bea59f4de3258239/docs/guides/reading-plan.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
