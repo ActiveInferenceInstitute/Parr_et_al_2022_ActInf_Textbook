@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "CITATION.cff",
+    "CONTRIBUTING.md",
+    "docs/development/validation.md",
+    "run.sh"
+  ],
+  "rationale": "Study companion snapshots retain the textbook DOI and the published chapter references."
+}
