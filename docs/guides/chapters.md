@@ -50,32 +50,30 @@ of `B` before running the first notebook cell. Then use the two remaining
 cells to compare surprise at different evidence probabilities and find the
 minimum of the KL term for a posterior mass of `0.7`.
 
-For the binary simulator, start with a prior of `(0.3, 0.7)` and likelihoods
-of `(0.9, 0.1)` for the observed outcome. Compute the joint masses, their sum
-and the normalized posterior. Then try a prior and likelihood for which the
-observation is impossible. Run both cases through the same Julia module used
-by the Pluto notebook, from the repository root:
+For the binary simulator, use the same observed reading `y=1` as the
+[reading-group figures](../manuscript/02_binary_inference.md). The first
+slider `s` sets `P(x=1)` and the second slider `l` sets `P(y=1|x=1)`;
+`P(y=1|x=2)` is `1-l`.
 
-```bash
-julia --startup-file=no -e '
-include("Chapters/vfe_model.jl")
-using .VFEModel
-supported = infer_observation([0.3, 0.7], [0.9 0.1; 0.1 0.9])
-@assert supported.posterior ≈ [27 / 34, 7 / 34]
-@assert vfe(supported.posterior[1], supported.joint_probability) ≈ -log(0.34)
-println(supported)
-impossible = infer_observation([0.0, 1.0], [1.0 0.0; 0.0 1.0])
-@assert impossible.posterior === nothing
-@assert vfe(0.5, impossible.joint_probability) == Inf
-println(impossible)
-'
-./run.sh vfe
-```
+| Case | `s` | `l` | Joint masses | Evidence `P(y=1)` | Posterior | Minimum VFE |
+| --- | ---: | ---: | --- | ---: | --- | --- |
+| A: supported | `0.50` | `0.75` | `(3/8, 1/8)` | `1/2` | `(3/4, 1/4)` | `log(2)` at `q=3/4` |
+| B: impossible | `0.00` | `1.00` | `(0, 0)` | `0` | Undefined | No finite minimum |
 
-The positive-evidence case has posterior mass about `0.794` on the first
-state. In the impossible case the evidence is zero, so there is no posterior
-to normalize. These commands exercise the shared model and its regression
-suite without starting Pluto.
+**Scripted check.** From the repository root, run `./run.sh vfe` to compute
+both cases with the notebook's shared model and compare case A with the
+checked-in figure data. In A, the control is to keep the prior (`q=1/2`),
+which costs `log(4/3)/2` nats above the minimum. In B, free energy is
+infinite throughout. `./run.sh fast` does not run Julia.
+
+**Interactive replay.** Use the [Pluto launcher](#open-the-pluto-notebook)
+and open `Chapters/VFE.jl`. Set A, check the displayed posterior and verify
+the dashed `q=0.75` marker crosses the curve at its minimum. Compare the
+displayed free energy at the prior and at the posterior. Recover the evidence
+as `exp(-F_min)` from the displayed minimum. Then set B: look for the
+zero-evidence message, infinite free energy, and no curve or posterior.
+Return to A and make sure the curve and posterior reappear. Record the
+settings and actual observations separately from the scripted result.
 
 The [education bundle](../../specs/education/parr-2022.json) records this
 repository's authored learning units. The
