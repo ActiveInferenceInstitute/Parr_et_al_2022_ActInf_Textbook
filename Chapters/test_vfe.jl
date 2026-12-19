@@ -36,12 +36,7 @@ end
         @test all(isfinite(vfe(q, joint)) for q in 0.01:0.01:0.99)
     end
 
-    @testset "Finite positive support and the binary study plates" begin
-        observed = infer_observation([0.5 0.5], [0.75 0.25; 0.25 0.75])
-        @test observed.joint_probability == [3/8, 1/8]
-        @test observed.posterior == [3/4, 1/4]
-        @test vfe(0.75, observed.joint_probability) ≈ log(2)
-        @test vfe(0.5, observed.joint_probability) - log(2) ≈ log(4/3) / 2
+    @testset "Subnormal positive support" begin
         for w in (1e-320, nextfloat(0.0))
             # 1/w overflows Float64 even though the log contribution is finite.
             @test isfinite(vfe(1.0, [w, 0.25]))
@@ -50,13 +45,28 @@ end
         end
     end
 
-    @testset "Reading-group figure data" begin
+    @testset "Case A: positive observation and reading-group figures" begin
+        observed = infer_observation([0.5 0.5], [0.75 0.25; 0.25 0.75])
+        joint = observed.joint_probability
+        posterior = observed.posterior
+        @test joint == [3/8, 1/8]
+        @test observed.marginal_probability == 1/2
+        @test posterior == [3/4, 1/4]
+        @test argmin_vfe(joint) ≈ posterior[1]
+        minimum_vfe = vfe(posterior[1], joint)
+        @test minimum_vfe ≈ log(2)
+        @test vfe(0.5, joint) - minimum_vfe ≈ log(4/3) / 2
+
         directory = joinpath(@__DIR__, "..", "docs", "manuscript", "figures")
         rows = readlines(joinpath(directory, "values.csv"))
         data = Dict(k => parse(Float64, v) for (k, v) in split.(rows[2:end], ","))
         @test length(data) == length(rows) - 1
+        @test data["joint_1"] == joint[1]
+        @test data["joint_2"] == joint[2]
+        @test data["evidence"] == observed.marginal_probability
+        @test data["posterior"] == posterior[1]
         for k in 0:200
-            @test data["F_$k"] ≈ vfe(k/200, [3/8, 1/8])
+            @test data["F_$k"] ≈ vfe(k/200, joint)
         end
         # Before a reading, expected information uses posterior-to-prior KL.
         info = 0.75 * log(1.5) + 0.25 * log(0.5)
