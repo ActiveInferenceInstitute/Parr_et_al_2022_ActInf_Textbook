@@ -92,7 +92,7 @@ literal-`True` type verdicts. The exemplar is the authenticated pinned byte
 sequence, not a network fetch or substituted parser.
 
 Native offline runs retain the new installation under
-`GITVAULT_EXECUTION_OUTPUT`; the receipt names
+`GNN_EXECUTION_OUTPUT`; the receipt names
 `offline-resources.installed-target`. An additional focused
 `python3 -m unittest scripts.test_gnn_offline` control run requires both bundle
 variables and `GNN_OFFLINE_TEST_TARGET` pointing to that genuine retained target.

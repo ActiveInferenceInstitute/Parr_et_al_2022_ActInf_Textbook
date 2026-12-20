@@ -228,8 +228,8 @@ def install_offline(executable: str, target: str, pin: dict, bundle) -> bool:
                     text=True, env=environment,
                 ) as child:
                     stdout, stderr = child.communicate()
-                if "GITVAULT_EXECUTION_OUTPUT" in os.environ:
-                    guards = sorted(name for name in os.environ if name.startswith("GITVAULT_"))
+                if "GNN_EXECUTION_OUTPUT" in os.environ:
+                    guards = sorted(name for name in os.environ if name.startswith("GNN_EXECUTION_"))
                     observation = {
                         "schema": "gnn-installer-child-environment/v1",
                         "step": "locked-wheels" if index == 0 else "pinned-vcs",
@@ -242,7 +242,7 @@ def install_offline(executable: str, target: str, pin: dict, bundle) -> bool:
                         "native-guard-names": guards,
                         "native-guard-values-preserved": all(environment.get(name) == os.environ[name] for name in guards),
                     }
-                    receipt = Path(os.environ["GITVAULT_EXECUTION_OUTPUT"]) / f"{destination.name}-installer-environments.jsonl"
+                    receipt = Path(os.environ["GNN_EXECUTION_OUTPUT"]) / f"{destination.name}-installer-environments.jsonl"
                     with receipt.open("x" if index == 0 else "a", encoding="utf-8") as stream:
                         stream.write(json.dumps(observation, sort_keys=True) + "\n")
                 if child.returncode != 0:
@@ -393,7 +393,7 @@ def verify(target: str, bundle=None) -> int:
         receipt["offline-resources"] = {
             "manifest-sha256": bundle.digest,
             "installed-target": target,
-            "retained-installation": "GITVAULT_EXECUTION_OUTPUT" in os.environ,
+            "retained-installation": "GNN_EXECUTION_OUTPUT" in os.environ,
             "source-origin": bundle.manifest["source"]["origin"],
             "source-tree": bundle.manifest["source"]["tree"],
             "installed-vcs-url": bundle.source.as_uri(),
@@ -446,10 +446,10 @@ def main(argv: list[str]) -> int:
             except ValueError as error:
                 print(f"gnn: skipping {executable} ({label}): {error}", file=sys.stderr)
                 continue
-        retain_target = bundle is not None and "GITVAULT_EXECUTION_OUTPUT" in os.environ
+        retain_target = bundle is not None and "GNN_EXECUTION_OUTPUT" in os.environ
         output = None
         if retain_target:
-            output = Path(os.environ["GITVAULT_EXECUTION_OUTPUT"])
+            output = Path(os.environ["GNN_EXECUTION_OUTPUT"])
             if not output.is_absolute() or not output.is_dir() or output.is_symlink() or output.resolve() != output:
                 raise SystemExit("gnn: native execution output is not a canonical ordinary directory")
         target = tempfile.mkdtemp(prefix="gnn-pin-", dir=output)
