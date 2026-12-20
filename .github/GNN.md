@@ -201,8 +201,8 @@ An isolated, no-site child calls the original parse/syntax/literal-`True`
 verification and uses the authenticated exemplar bytes instead of HTTPS.
 Direct offline `--verify` is refused: it cannot bypass fresh installation.
 Receipt document selection and result/scope semantics are unchanged.
-Under native execution the offline arm allocates a new target inside
-`GITVAULT_EXECUTION_OUTPUT` and retains it without reuse or later mutation as
+When you set `GNN_EXECUTION_OUTPUT` to an existing absolute directory,
+the offline arm allocates a new target inside it and retains it without reuse or later mutation as
 installation evidence. The receipt's `offline-resources.installed-target`
 names it; `retained-installation` is true. Without native output, temporary
 cleanup is unchanged. The online path always retains its original cleanup.
@@ -215,8 +215,8 @@ the original installer's environment preservation; setup-child observations do
 not substitute for them. Launch or observation-write failures remain failures.
 
 After setup, final freeze and independent review, run the original arm through
-native `execute --classification test` offline admission. Do not run tests under
-`with-repo`, change a sandbox/profile/shared runtime, or equate setup success
+the isolated offline test environment. Do not change a sandbox, profile or
+shared runtime, or equate setup success
 with install-consumer acceptance. Explicitly run `python3 -m unittest
 scripts.test_gnn_offline scripts.test_prepare_gnn_offline` with the two bundle variables and
 `GNN_OFFLINE_TEST_TARGET` naming the genuine retained target from the original

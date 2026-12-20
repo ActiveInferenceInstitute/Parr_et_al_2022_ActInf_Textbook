@@ -2,7 +2,7 @@
 
 Select alongside test_gnn_offline only after the native original arm has retained
 its real installation. GNN_OFFLINE_BUNDLE, GNN_OFFLINE_MANIFEST_SHA256 and native
-GITVAULT_EXECUTION_OUTPUT are mandatory; missing resources error, never skip.
+GNN_EXECUTION_OUTPUT are mandatory; missing resources error, never skip.
 Temporary stdlib venvs receive the actual registry-bound pip wheel through its
 already authenticated genuine installer, with no network or mocked resources.
 """
@@ -25,9 +25,9 @@ class PreparedInstallerTests(unittest.TestCase):
         cls.bundle = offline.from_environment(consumer.load_pin())
         if cls.bundle is None:
             raise RuntimeError("setup controls require GNN_OFFLINE_BUNDLE and GNN_OFFLINE_MANIFEST_SHA256")
-        output = os.environ.get("GITVAULT_EXECUTION_OUTPUT")
+        output = os.environ.get("GNN_EXECUTION_OUTPUT")
         if not output:
-            raise RuntimeError("setup controls require native GITVAULT_EXECUTION_OUTPUT")
+            raise RuntimeError("setup controls require native GNN_EXECUTION_OUTPUT")
         cls.output = Path(output)
         if not cls.output.is_absolute() or not cls.output.is_dir() or cls.output.resolve() != cls.output:
             raise RuntimeError("native setup-control output must be a canonical ordinary directory")
@@ -203,7 +203,7 @@ class PreparedInstallerTests(unittest.TestCase):
             self.assertIn(name, os.environ, "native setup controls require declared installer bindings")
             self.assertTrue(observed[0].get(name) == os.environ[name], f"lost declared {name} binding")
         self.assertTrue(
-            all(observed[0].get(name) == value for name, value in os.environ.items() if name.startswith("GITVAULT_")),
+            all(observed[0].get(name) == value for name, value in os.environ.items() if name.startswith("GNN_EXECUTION_")),
             "setup lost an inherited native guard binding",
         )
         python = destination / "bin" / "python"
