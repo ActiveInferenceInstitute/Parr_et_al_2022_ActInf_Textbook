@@ -26,6 +26,18 @@ COURSES_ROOT=/absolute/path/to/qualified/courses ./run.sh full
 education producer, Julia and GNN prerequisites. There is no `types` arm or
 notebook-in-CI requirement.
 
+### `Unsafe inherited Git fixture controls`
+
+The `tests` arm creates temporary Git repositories and refuses to run while
+other `GIT_*` variables are set, because some of them redirect Git writes.
+Editors and agent shells often set harmless ones. The VS Code terminal, for
+example, sets `GIT_ASKPASS`. The error lists the names and prints a command that
+unsets them for one run:
+
+```bash
+env -u GIT_ASKPASS ./run.sh fast
+```
+
 ## Actual education consumer
 
 [`check_education.py`](../../scripts/check_education.py) accepts `--courses-root` or
