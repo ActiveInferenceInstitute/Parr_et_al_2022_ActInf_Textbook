@@ -20,7 +20,11 @@ def require_safe_git_environment(environment=None):
         and not (name == "GIT_PAGER" and value in ("", "cat"))
     )
     if blocked:
-        raise RuntimeError("Unsafe inherited Git fixture controls: " + ", ".join(blocked))
+        raise RuntimeError(
+            "Unsafe inherited Git fixture controls: " + ", ".join(blocked)
+            + ". Rerun without them: env "
+            + " ".join("-u " + name for name in blocked) + " ./run.sh tests"
+        )
 
 
 class GitFixtureTests(unittest.TestCase):
