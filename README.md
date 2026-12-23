@@ -48,6 +48,7 @@ scripts/
   paper.py                           — prepare and check the PDF and HTML editions
   clean_plaintext.py                 — optional cleaner for locally supplied text
   test_clean_plaintext.py            — conservative cleaner regressions
+  test_binary_plates.py              — analytic identity and value-table admission regressions
   lint_sources.py                    — `./run.sh lint` arm: Python compiles, JSON parses
   check_docs.py                      — `./run.sh docs` arm: relative links and docs index
   test_check_docs.py                 — Markdown destination and real-file regressions
