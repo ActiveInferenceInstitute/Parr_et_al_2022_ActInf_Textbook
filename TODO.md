@@ -143,7 +143,7 @@ keeps its chapter and notebook identities and records authored study objectives.
   and `revision` schema. This continuation retains that published owner decision.
   The original `e323329` source's full fresh-install `v5.0.3` baseline passed;
   its receipt retains the original pin and does not qualify the new pin or head.
-  Current offline resources must match the independent `v5.1.0` manifest and
+  Current offline resources must match the independent `v6.0.0` manifest and
   complete installable source; qualification still executes the original fresh
   VCS installation and parse/syntax/type checks. No package-only source guard,
   prior installed parser or older hosted result substitutes for that arm.
@@ -158,6 +158,6 @@ keeps its chapter and notebook identities and records authored study objectives.
 - `inferactively-pymdp` has nothing to pin here: the repository ships no
   `requirements.txt`, `pyproject.toml`, or `setup.py`, and every script under
   `scripts/` imports only the standard library.
-- Keep J1 and TD1–TD8 boundaries: no types/style arm, GNN conversion,
+- Keep these boundaries: no types/style arm, GNN conversion,
   notebook-in-CI change, hosted billing claim, unrequested pin migration,
   glossary invention, pymdp dependency or corpus regeneration.

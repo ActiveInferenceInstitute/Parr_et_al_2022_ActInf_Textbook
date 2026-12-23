@@ -3,5 +3,10 @@
   "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
   "revision": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
   "tag": "v6.0.0",
-  "recorded": "2026-12-06"
+  "recorded": "2026-12-06",
+  "prerequisites": {
+    "defusedxml": "0.7.1",
+    "psutil": "7.2.2",
+    "pyyaml": "6.0.4"
+  }
 }

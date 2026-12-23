@@ -40,6 +40,7 @@ Chapters/
   03_blanket.ipynb                   — Chapter 3 (The High Road) Jupyter notes
 docs/                                — repository documentation (hub: docs/README.md,
                                        flat index: docs/documentation-index.md)
+docs/manuscript/                     — source edition of the textbook manuscript and render notes
 scripts/
   paper_values.jl                    — shared VFE sweep and prospective sensor example
   binary_plates.py                   — independent identities and figure checksums
@@ -55,6 +56,10 @@ scripts/
   check_gnn_conformance.py           — `./run.sh gnn` arm: pinned GNN parser conformance
   test_check_gnn_conformance.py      — `./run.sh tests` arm: unit tests for the GNN arm's fail-closed type check and receipt labels
   gate_report.py                     — `./run.sh report` arm: writes docs/_generated/GATES.md
+specs/
+  education/parr-2022.json           — education bundle declaration for the courses producer
+skills/                              — portable agent skill bundle
+education-contract.json              — education member contract consumed by the courses producer
 run.sh                               — single gate entry point; CI calls its arms
 .aii/config.yaml                     — InstituteOS sidecar metadata manifest
 .github/workflows/ci.yml             — CI: calls the ./run.sh arms (lint, tests, docs,
@@ -63,7 +68,7 @@ CONTRIBUTING.md                      — contribution scope and verification com
 CITATION.cff                         — machine-readable citation metadata
 LICENSE                              — CC-BY-4.0 for original Institute contributions
 TODO.md                              — project backlog and review log
-REVIEW_LOG_<date>.md                 — dated documentation review logs (2026-08-02, 2026-11-01)
+REVIEW_LOG_<date>.md                 — dated documentation review logs (2026-08-02, 2026-11-01, 2026-11-12)
 ```
 
 ## Running the computational notebooks

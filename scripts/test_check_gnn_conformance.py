@@ -20,6 +20,7 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from scripts.git_test_support import GitFixtureTests
 
@@ -232,6 +233,44 @@ class VerifyTests(GitFixtureTests):
         self.assertEqual(calls, [True])
         self.assertEqual(receipt["documents"], [module.EXEMPLAR])
         self.assertEqual(receipt["models"], 1)
+
+
+class PrerequisitePinTests(unittest.TestCase):
+    def test_install_pins_every_prerequisite_exactly(self):
+        calls = []
+
+        def fake_run(argv, **kwargs):
+            calls.append(argv)
+            return types.SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        pin = {
+            "repository": "Owner/Repo",
+            "revision": "a" * 40,
+            "tag": "v1.2.3",
+            "prerequisites": {"pyyaml": "6.0.4", "defusedxml": "0.7.1", "psutil": "7.2.2"},
+        }
+        with mock.patch.object(module.subprocess, "run", fake_run):
+            ok = module.install("python3", "/tmp/target", pin)
+        self.assertTrue(ok)
+        self.assertEqual(len(calls), 2)
+        pinned = [argument for argument in calls[0] if "==" in argument]
+        self.assertEqual(pinned, ["defusedxml==0.7.1", "psutil==7.2.2", "pyyaml==6.0.4"])
+        self.assertIn("--no-deps", calls[1])
+        self.assertTrue(any(arg.startswith("generalized-notation-notation @ git+") for arg in calls[1]))
+
+    def test_pin_rejects_unpinned_prerequisites(self):
+        pin = {
+            "schema": "gnn-importer-pin/v1",
+            "repository": "Owner/Repo",
+            "revision": "a" * 40,
+            "tag": "v1.2.3",
+            "prerequisites": {"pyyaml": ">=6.0"},
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "gnn-pin.json"
+            path.write_text(json.dumps(pin), encoding="utf-8")
+            with mock.patch.object(module, "PIN_PATH", path), self.assertRaises(SystemExit):
+                module.load_pin()
 
 
 if __name__ == "__main__":
