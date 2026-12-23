@@ -52,6 +52,7 @@ RECEIPTS = {
 CANDIDATES = ("python3", "python3.14", "python3.13", "python3.12", "python3.11")
 REVISION_RE = re.compile(r"^[0-9a-f]{40}$")
 TAG_RE = re.compile(r"^v[0-9]")
+EXACT_VERSION_RE = re.compile(r"[0-9]+(?:\.[0-9]+)*")
 REQUIRES_RE = re.compile(r'^requires-python\s*=\s*"([^"]+)"', re.MULTILINE)
 
 
@@ -69,6 +70,14 @@ def load_pin() -> dict:
         raise SystemExit(f"gnn: pin revision {revision!r} is not a full 40-character commit id")
     if not isinstance(tag, str) or not TAG_RE.match(tag):
         raise SystemExit(f"gnn: pin tag {tag!r} is not a v-prefixed release tag")
+    prerequisites = pin.get("prerequisites")
+    if not isinstance(prerequisites, dict) or not prerequisites:
+        raise SystemExit("gnn: pin prerequisites must be a non-empty object of name -> exact version")
+    for name, version in prerequisites.items():
+        if not isinstance(name, str) or not name or name.startswith("-"):
+            raise SystemExit(f"gnn: pin prerequisite name {name!r} is not a package name")
+        if not isinstance(version, str) or not EXACT_VERSION_RE.fullmatch(version):
+            raise SystemExit(f"gnn: pin prerequisite {name!r} version {version!r} is not an exact version")
     return pin
 
 
@@ -258,8 +267,11 @@ def install(executable: str, target: str, pin: dict) -> bool:
         f"generalized-notation-notation @ git+https://github.com/"
         f"{pin['repository']}.git@{pin['revision']}"
     )
+    requirements = tuple(
+        f"{name}=={version}" for name, version in sorted(pin["prerequisites"].items())
+    )
     steps = (
-        ("defusedxml", "psutil", "pyyaml"),
+        requirements,
         ("--no-deps", spec),
     )
     for step in steps:
