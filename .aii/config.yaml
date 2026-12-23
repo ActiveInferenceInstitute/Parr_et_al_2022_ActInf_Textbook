@@ -1,7 +1,7 @@
 # AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
 meta:
   sidecar_version: 1.2.1
-  updated: '2026-12-10'
+  updated: '2026-12-22'
 repo:
   name: Parr_et_al_2022_ActInf_Textbook
   slug: parr-et-al-2022-actinf-textbook
@@ -85,12 +85,24 @@ artifacts:
 - path: docs/_generated/GATES.md
   kind: doc
   description: Generated measurements for the validation gates.
+- path: docs/manuscript
+  kind: doc
+  description: Source edition of the textbook manuscript and render notes.
+- path: specs/education/parr-2022.json
+  kind: data
+  description: Education bundle declaration for the courses producer.
+- path: education-contract.json
+  kind: metadata
+  description: Education member contract consumed by the courses producer.
+- path: skills
+  kind: doc
+  description: Portable agent skill bundle.
 - path: .github/GNN.md
   kind: doc
   description: Pinned GNN conformance scope.
 - path: .github/workflows/ci.yml
   kind: code
-  description: CI workflow calling the ./run.sh arms (lint, docs, plaintext, vfe,
+  description: CI workflow calling the ./run.sh arms (lint, tests, docs, vfe,
     gnn).
 - path: CONTRIBUTING.md
   kind: doc
@@ -108,6 +120,9 @@ artifacts:
   kind: doc
   description: Repository artifact.
 - path: REVIEW_LOG_2026-11-01.md
+  kind: doc
+  description: Repository artifact.
+- path: REVIEW_LOG_2026-11-12.md
   kind: doc
   description: Repository artifact.
 provenance:

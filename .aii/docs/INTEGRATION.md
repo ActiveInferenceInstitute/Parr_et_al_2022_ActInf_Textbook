@@ -57,14 +57,19 @@
 | `docs/guides/chapters.md` | `doc` | Computational notes and how to run them. |
 | `docs/guides/plaintext-content.md` | `doc` | Textbook extract provenance, workflow, and integrity checks. |
 | `docs/_generated/GATES.md` | `doc` | Generated measurements for the validation gates. |
+| `docs/manuscript` | `doc` | Source edition of the textbook manuscript and render notes. |
+| `specs/education/parr-2022.json` | `data` | Education bundle declaration for the courses producer. |
+| `education-contract.json` | `metadata` | Education member contract consumed by the courses producer. |
+| `skills` | `doc` | Portable agent skill bundle. |
 | `.github/GNN.md` | `doc` | Pinned GNN conformance scope. |
-| `.github/workflows/ci.yml` | `code` | CI workflow calling the ./run.sh arms (lint, docs, plaintext, vfe, gnn). |
+| `.github/workflows/ci.yml` | `code` | CI workflow calling the ./run.sh arms (lint, tests, docs, vfe, gnn). |
 | `CONTRIBUTING.md` | `doc` | Contribution scope, conventions, and verification commands. |
 | `CITATION.cff` | `doc` | Machine-readable citation metadata for the textbook and this repository. |
 | `TODO.md` | `doc` | Dated documentation backlog with open and deferred items. |
 | `AGENTS.md` | `doc` | Agent guidance. |
 | `REVIEW_LOG_2026-08-02.md` | `doc` | Repository artifact. |
 | `REVIEW_LOG_2026-11-01.md` | `doc` | Repository artifact. |
+| `REVIEW_LOG_2026-11-12.md` | `doc` | Repository artifact. |
 
 ## Portable tasks
 
