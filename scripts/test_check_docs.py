@@ -5,13 +5,18 @@ from __future__ import annotations
 
 import contextlib
 import io
+import os
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from scripts.check_docs import link_targets, main, relative_target
-from scripts.git_test_support import GitFixtureTests, require_safe_git_environment
+from scripts.git_test_support import (
+    GitFixtureTests,
+    require_safe_git_environment,
+    scrub_blocked_git_environment,
+)
 
 
 class DestinationTests(unittest.TestCase):
@@ -139,6 +144,35 @@ class FixtureEnvironmentTests(unittest.TestCase):
             "GIT_OPTIONAL_LOCKS": "0", "GIT_PAGER": "cat",
             "GIT_CEILING_DIRECTORIES": "/outside/fixture",
         })
+
+    def test_blocked_controls_are_scrubbed_and_safe_names_kept(self):
+        environment = {
+            "GIT_EDITOR": "true", "GIT_DIR": "/outside/fixture",
+            "GIT_OPTIONAL_LOCKS": "0", "PATH": "/bin",
+        }
+        removed = scrub_blocked_git_environment(environment)
+        self.assertEqual(removed, {"GIT_DIR": "/outside/fixture", "GIT_EDITOR": "true"})
+        self.assertNotIn("GIT_EDITOR", environment)
+        self.assertNotIn("GIT_DIR", environment)
+        self.assertEqual(environment["GIT_OPTIONAL_LOCKS"], "0")
+        self.assertEqual(environment["PATH"], "/bin")
+
+    def test_fixture_setup_scrubs_and_teardown_restores(self):
+        class Probe(GitFixtureTests):
+            def test_noop(self):
+                pass
+
+        os.environ["GIT_EDITOR"] = "true"
+        try:
+            case = Probe("test_noop")
+            case.setUp()
+            try:
+                self.assertNotIn("GIT_EDITOR", os.environ)
+            finally:
+                case.tearDown()
+            self.assertEqual(os.environ.get("GIT_EDITOR"), "true")
+        finally:
+            os.environ.pop("GIT_EDITOR", None)
 
 
 class DocumentationGateTests(GitFixtureTests):

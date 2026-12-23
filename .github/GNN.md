@@ -26,7 +26,9 @@ The printed receipt names what was checked: `scope` `repository sketches` with
 with `result` `pinned-exemplar-baseline-passed`. The result is a pipeline and pin conformance baseline, not a claim that this
 repository already contains a model. The default online arm needs network access
 and a CPython that satisfies the pinned package's `requires-python`
-(`>=3.12,<3.15`, read from the pinned revision).
+(`>=3.12,<3.15`, read from the pinned revision). It installs the exact
+prerequisite versions recorded in the pin's `prerequisites` map, so a later
+release of a prerequisite package cannot change the arm without a pin update.
 
 The script's unit tests are the `tests` arm, `./run.sh tests`. They replace the
 parser with fixed-result modules, so they need neither network nor the pinned

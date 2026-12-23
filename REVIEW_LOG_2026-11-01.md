@@ -32,7 +32,7 @@ the two documented gates.
   default mode is report-only and wrote no files.
 - `julia Chapters/test_vfe.jl`: 80/80 tests passed (Julia 1.13.3).
 - `git ls-files`: the plaintext inventory, the notebooks, the scripts, and the
-  new workflow are all either job needs; neither job requires a secret, a
+  new workflow are all that either job needs; neither job requires a secret, a
   token, or an external service, and neither modifies the checkout.
 - Every external link added in this pass was resolved in its own repository
   before being committed: `courses/course_development/gnn/01_gnn_syntax/models/static_perception.md`,
