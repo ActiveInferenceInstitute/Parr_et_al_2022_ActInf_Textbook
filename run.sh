@@ -15,7 +15,7 @@ cd "$(dirname "$0")"
 command_for() {
   case "$1" in
     lint)      echo 'python3 scripts/lint_sources.py' ;;
-    tests)     echo 'python3 -m unittest scripts.test_clean_plaintext scripts.test_check_gnn_conformance scripts.test_check_docs scripts.test_check_education.AdapterTests' ;;
+    tests)     echo 'python3 -m unittest scripts.test_clean_plaintext scripts.test_binary_plates scripts.test_check_gnn_conformance scripts.test_check_docs scripts.test_check_education.AdapterTests' ;;
     plaintext) echo 'python3 -m unittest scripts.test_clean_plaintext' ;;
     docs)      echo 'python3 scripts/check_docs.py' ;;
     education) echo 'python3 -m unittest scripts.test_check_education.MemberContractTests && python3 scripts/check_education.py' ;;
