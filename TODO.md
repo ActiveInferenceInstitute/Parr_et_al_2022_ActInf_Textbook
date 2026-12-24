@@ -96,8 +96,11 @@ cross-cutting refactor.
 - [x] **T1 — Conservative cleaner.** Ambiguous mathematical lines, retained
   character order, report-only preservation and explicit-file apply controls
   passed. The observed unclosed-read warning was repaired; no corpus regeneration.
-- [ ] **T2 — Shared VFE model and interactive acceptance.** Shared Julia boundary
-  tests passed, including impossible observations. Pluto is absent from the
+- [ ] **T2 — Shared VFE model and interactive acceptance.** The bounded Julia
+  boundary tests passed, including impossible observations. Use the
+  [binary inference checklist](docs/guides/chapters.md#work-the-binary-inference-example)
+  to compare the current shared model and reading-group figures, then record a
+  separate Pluto replay of the same slider settings. Pluto is absent from the
   prepared runtime; actual notebook rendering remains outstanding.
 - [x] **T3 — GNN admission controls.** Tracked-file identity, duplicate basenames,
   fail-closed verdicts and numeric interpreter constraints passed protocol tests.
