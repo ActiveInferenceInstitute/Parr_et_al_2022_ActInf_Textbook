@@ -2,25 +2,25 @@
 
 # Gate measurements
 
-Generated 2026-12-23 02:14 UTC on `macOS-27.3-arm64-arm-64bit-Mach-O` with Python 3.15.3. One timed run per arm, wall clock, no warm-up: a local observation on the host that produced this file, not a performance claim and not a substitute for a green run.
+Generated 2026-12-24 06:09 UTC on `macOS-27.3-arm64-arm-64bit-Mach-O` with Python 3.15.3. One timed run per arm, wall clock, no warm-up: a local observation on the host that produced this file, not a performance claim and not a substitute for a green run.
 
 | Arm | Exact command | Wall time (s) | Result |
 | --- | --- | --- | --- |
-| `lint` | `python3 scripts/lint_sources.py` | 0.12 | pass |
-| `tests` | `python3 -m unittest scripts.test_clean_plaintext scripts.test_check_gnn_conformance scripts.test_check_docs scripts.test_check_education.AdapterTests` | 1.11 | pass |
+| `lint` | `python3 scripts/lint_sources.py` | 0.13 | pass |
+| `tests` | `python3 -m unittest scripts.test_clean_plaintext scripts.test_binary_plates scripts.test_check_gnn_conformance scripts.test_check_docs scripts.test_check_education.AdapterTests` | 1.29 | pass |
 | `plaintext` | `python3 -m unittest scripts.test_clean_plaintext` | 0.09 | pass |
-| `docs` | `python3 scripts/check_docs.py` | 0.11 | pass |
-| `education` | `python3 -m unittest scripts.test_check_education.MemberContractTests && python3 scripts/check_education.py` | 0.46 | pass |
-| `vfe` | `julia Chapters/test_vfe.jl` | 1.61 | pass |
-| `gnn` | `python3 scripts/check_gnn_conformance.py` | 3.92 | pass |
-| `fast` | `./run.sh lint && ./run.sh tests && ./run.sh docs` | 1.34 | pass |
-| `full` | `./run.sh fast && ./run.sh education && ./run.sh vfe && ./run.sh gnn` | 6.48 | pass |
+| `docs` | `python3 scripts/check_docs.py` | 0.10 | pass |
+| `education` | `python3 -m unittest scripts.test_check_education.MemberContractTests && python3 scripts/check_education.py` | 0.48 | pass |
+| `vfe` | `julia Chapters/test_vfe.jl` | 1.44 | pass |
+| `gnn` | `python3 scripts/check_gnn_conformance.py` | 3.73 | pass |
+| `fast` | `./run.sh lint && ./run.sh tests && ./run.sh docs` | 1.43 | pass |
+| `full` | `./run.sh fast && ./run.sh education && ./run.sh vfe && ./run.sh gnn` | 7.20 | pass |
 
 ## Facts
 
 | Fact | Value | Source |
 | --- | --- | --- |
-| VFE assertions | 423 | `./run.sh vfe` test summary |
+| VFE assertions | 429 | `./run.sh vfe` test summary |
 | GNN pin schema | `gnn-importer-pin/v1` | `.github/gnn-pin.json` |
 | GNN pin tag | `v6.0.0` | `.github/gnn-pin.json` |
 | GNN pin revision | `574a43ed25670d52e1e6c0a8418ab25cb2f47041` | `.github/gnn-pin.json` |
