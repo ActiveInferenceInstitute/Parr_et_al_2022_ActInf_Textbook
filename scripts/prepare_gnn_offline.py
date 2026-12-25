@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT))
 from scripts import check_gnn_conformance as consumer
 from scripts import gnn_offline
 
-PACKAGE_MANIFEST_SHA256 = "2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03"
+PACKAGE_MANIFEST_SHA256 = "1b11d90e06f1580e8a99b276fd5861ddb5b3c73d80bdd4352d2f3543ec5335b7"
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
 
 
