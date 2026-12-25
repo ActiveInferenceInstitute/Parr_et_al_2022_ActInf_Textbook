@@ -6,7 +6,7 @@ which is [`../scripts/check_gnn_conformance.py`](../scripts/check_gnn_conformanc
 
 The arm reads [`.github/gnn-pin.json`](gnn-pin.json), which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
-(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`) under schema
+(`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`) under schema
 `gnn-importer-pin/v1`. The pin file supplies the online and offline checker;
 an offline bundle must match it exactly and cannot override it.
 
@@ -127,7 +127,7 @@ externally authenticated manifest and the original pin. In particular its
 actual `pyproject.toml` and exemplar are required.
 
 `package_manifest` must retain SHA-256
-`2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03`:
+`1b11d90e06f1580e8a99b276fd5861ddb5b3c73d80bdd4352d2f3543ec5335b7`:
 its pinned commit and complete `src/gnn` inventory must match the installable
 checkout. `bootstrap` must retain SHA-256
 `e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`.
@@ -137,7 +137,7 @@ Its explicit-source receipt keeps `vcs_verified=false`; exact HTTPS acquisition
 and genuine local-VCS PEP 610 metadata are independently checked by the consumer.
 The bootstrap is never an alternative installer/verifier. The package-only
 export is not an install artifact.
-The [source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json) and [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py) are published in the immutable v6.0.0 asset bundle.
+The [source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/56024aa2ba7a07864eb9c985df2d23dc1914392d/interop/v6.0.0-fe5f9cc0-source-manifest.json) and [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py) are published in the immutable v6.0.0 asset bundle.
 
 
 Each canonical wheel name appears once, with one exact version. Its retained
